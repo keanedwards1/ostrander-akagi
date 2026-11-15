@@ -44,21 +44,26 @@ export function Reveal({
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           io.disconnect();
-          // Below-fold drawings were armed (hidden) a frame ago, so this
-          // transitions; drawings already on screen simply stay visible.
           setPhase("on");
         }
       },
       { threshold, rootMargin: "0px 0px -8% 0px" },
     );
-    // Arm (hide) draw-mode content only once we know it's below the fold.
-    const armId = requestAnimationFrame(() => {
-      const r = el.getBoundingClientRect();
-      if (mode === "draw" && r.top > window.innerHeight) setPhase("armed");
+    // Draw mode: arm (hide) first, and only start observing once the armed
+    // state has painted, so the drawing always plays from blank as one sequence.
+    let raf = 0;
+    if (mode === "draw") {
+      raf = requestAnimationFrame(() => {
+        setPhase("armed");
+        raf = requestAnimationFrame(() => {
+          raf = requestAnimationFrame(() => io.observe(el));
+        });
+      });
+    } else {
       io.observe(el);
-    });
+    }
     return () => {
-      cancelAnimationFrame(armId);
+      cancelAnimationFrame(raf);
       io.disconnect();
     };
   }, [mode, threshold]);

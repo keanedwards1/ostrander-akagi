@@ -8,29 +8,25 @@ import { section } from "./drawings";
  */
 const WEIGHT = { cut: 1.7, beyond: 0.9, light: 0.5, hatch: 0.45, grid: 0.4, dash: 0.7, fog: 0.7, glass: 0.45, poche: 0 } as const;
 const DRAWN = new Set(["cut", "beyond", "light", "hatch", "fog", "glass"]);
+const SPREAD = 1600; // ms across which the elements start, in drawing order
 
 /**
- * Hand-drafted building section. Each line draws itself in sequence when the
- * drawing scrolls into view; fills, dashed lines and text fade in after.
- * It is fully visible by default (no JS, reduced motion, or already on screen).
+ * Hand-drafted building section. The whole drawing comes together in one
+ * sequence: every element (lines, fills, dashed lines) starts at its place in
+ * the drawing order, and the annotation stays on the sheet throughout.
+ * Fully visible without JS, under reduced motion, or if anything fails.
  */
 export function SectionSketch({ className = "", title }: { className?: string; title: string }) {
-  const n = section.lines.filter((l) => DRAWN.has(l.kind)).length;
-  let i = 0;
+  const n = section.lines.length;
   return (
     <Reveal mode="draw" threshold={0.25} className={className}>
       <svg viewBox={section.viewBox} role="img" aria-label={title} className="h-auto w-full overflow-visible">
         <g strokeLinecap="round" strokeLinejoin="round">
           {section.lines.map((l, k) => {
+            const delay = `${Math.round((k / n) * SPREAD)}ms`;
             if (l.kind === "poche") {
               return (
-                <path
-                  key={k}
-                  d={l.d}
-                  fill="currentColor"
-                  className="pen-fade"
-                  style={{ ["--pen-delay" as string]: "1500ms" } as React.CSSProperties}
-                />
+                <path key={k} d={l.d} fill="currentColor" className="pen-fade" style={{ ["--pen-delay" as string]: delay } as React.CSSProperties} />
               );
             }
             if (!DRAWN.has(l.kind)) {
@@ -43,11 +39,10 @@ export function SectionSketch({ className = "", title }: { className?: string; t
                   strokeWidth={WEIGHT[l.kind]}
                   strokeDasharray={l.kind === "grid" ? "12 3 2 3" : "5 4"}
                   className="pen-fade"
-                  style={{ ["--pen-delay" as string]: "1800ms" } as React.CSSProperties}
+                  style={{ ["--pen-delay" as string]: delay } as React.CSSProperties}
                 />
               );
             }
-            const order = i++;
             return (
               <path
                 key={k}
@@ -59,21 +54,16 @@ export function SectionSketch({ className = "", title }: { className?: string; t
                 opacity={l.kind === "fog" ? 0.45 : 1}
                 style={
                   {
-                    ["--pen-delay" as string]: `${Math.round((order / n) * 1400)}ms`,
+                    ["--pen-delay" as string]: delay,
                     // half of each transition travels the off-path part of the dash pattern
-                    ["--pen-dur" as string]: l.kind === "cut" ? "1600ms" : "1000ms",
+                    ["--pen-dur" as string]: l.kind === "cut" ? "2000ms" : "1300ms",
                   } as React.CSSProperties
                 }
               />
             );
           })}
         </g>
-        <g
-          className="pen-fade"
-          fill="currentColor"
-          aria-hidden="true"
-          style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.06em", ["--pen-delay" as string]: "2000ms" } as React.CSSProperties}
-        >
+        <g fill="currentColor" aria-hidden="true" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.06em" }}>
           {section.labels.map((t, k) => (
             <text key={k} x={t.x} y={t.y} textAnchor={t.anchor} fontSize={t.size} fontWeight={t.weight}>
               {t.text}

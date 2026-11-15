@@ -7,7 +7,7 @@ import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Journal",
   description:
-    "Notes from Fogline Architecture on building in Marin County: coastal permits, wildfire-resilient design, materials and more.",
+    "Notes from Ostrander Akagi Architects on building in Marin County: coastal permits, wildfire-resilient design, materials and more.",
   path: "/journal",
   image: "/images/shore-houses.jpg",
 });

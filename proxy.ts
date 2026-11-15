@@ -16,7 +16,7 @@ export function proxy(request: NextRequest) {
   const [, section, slug, extra] = request.nextUrl.pathname.split("/");
   const valid = known[section];
   if (valid && slug && (extra !== undefined || !valid.has(slug))) {
-    return NextResponse.rewrite(new URL("/_fogline-not-found", request.url), { status: 404 });
+    return NextResponse.rewrite(new URL("/_oa-not-found", request.url), { status: 404 });
   }
 }
 

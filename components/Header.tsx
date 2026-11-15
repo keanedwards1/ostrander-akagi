@@ -240,7 +240,7 @@ export function Header() {
                 <dt className="label text-graphite">Write</dt>
                 <dd className="mt-1 break-words">
                   <a href={`mailto:${site.email}`} className="link-draw">
-                    {site.email}
+                    {site.email.replace("@", "@\u200B")}
                   </a>
                 </dd>
               </div>

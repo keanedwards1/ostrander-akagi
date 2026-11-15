@@ -1,4 +1,4 @@
-import { mark, wordmark } from "./drawings";
+import { lettering, mark, wordmark } from "./drawings";
 
 type Props = {
   className?: string;
@@ -7,16 +7,21 @@ type Props = {
   title?: string;
 };
 
+// Lockup geometry (in the mark's 64-unit space); mirrors scripts/draw-logo.ts.
+const CAP = 21;
+const LETTER_H = 14;
+const S = CAP / LETTER_H;
+const LINE_GAP = 9;
+const TEXT_TOP = (64 - (CAP * 2 + LINE_GAP)) / 2;
+const TEXT_X = 64 + 14;
+const LOCKUP_W = TEXT_X + Math.max(...lettering.map((l) => l.width)) * S;
+
 /**
- * The Fogline lockup: a hand-drawn mark (Tam ridge, gable, fog) and
- * architect's lettering. Strokes use currentColor so it works on any ground.
+ * The Ostrander Akagi lockup: a hand-drawn mark (Tam ridge, gable, fog) beside
+ * two lines of architect's lettering. Strokes use currentColor.
  */
 export function Logo({ className, markOnly = false, title }: Props) {
-  const [, , ww, wh] = wordmark.viewBox.split(" ").map(Number);
-  // Lay the word out beside the mark at ~44% of the mark's height.
-  const wordScale = (64 * 0.36) / wh;
-  const gap = 15;
-  const width = markOnly ? 64 : 64 + gap + ww * wordScale;
+  const width = markOnly ? 64 : LOCKUP_W;
   return (
     <svg
       viewBox={`0 0 ${width.toFixed(2)} 64`}
@@ -35,30 +40,32 @@ export function Logo({ className, markOnly = false, title }: Props) {
           <path key={`f${i}`} d={d} strokeWidth={1.9} />
         ))}
       </g>
-      {!markOnly && (
-        <g
-          transform={`translate(${64 + gap} ${(32 - (wh * wordScale) / 2 + 1.6 * wordScale + 1).toFixed(2)}) scale(${wordScale.toFixed(4)})`}
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {wordmark.paths.map((d, i) => (
-            <path key={i} d={d} strokeWidth={1.45} />
-          ))}
-        </g>
-      )}
+      {!markOnly &&
+        lettering.map((line, li) => (
+          <g
+            key={li}
+            transform={`translate(${TEXT_X} ${(TEXT_TOP + li * (CAP + LINE_GAP)).toFixed(2)}) scale(${S.toFixed(4)})`}
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {line.paths.map((d, i) => (
+              <path key={i} d={d} strokeWidth={1.3} />
+            ))}
+          </g>
+        ))}
     </svg>
   );
 }
 
-/** Oversized wordmark for the footer signature. */
+/** Oversized single-line wordmark for the footer signature. */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <svg viewBox={wordmark.viewBox} className={className} aria-hidden="true" focusable="false">
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         {wordmark.paths.map((d, i) => (
-          <path key={i} d={d} strokeWidth={0.42} vectorEffect="none" />
+          <path key={i} d={d} strokeWidth={0.42} />
         ))}
       </g>
     </svg>

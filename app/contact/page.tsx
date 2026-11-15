@@ -7,7 +7,7 @@ import { BriefForm } from "./BriefForm";
 export const metadata = pageMetadata({
   title: "Begin a project",
   description:
-    "Start a project with Fogline Architecture. Tell us about your site in Marin County or San Francisco and we’ll arrange a visit, usually within two weeks.",
+    "Start a project with Ostrander Akagi Architects. Tell us about your site in Marin County or San Francisco and we’ll arrange a visit, usually within two weeks.",
   path: "/contact",
   image: "/images/marin-headlands.jpg",
 });

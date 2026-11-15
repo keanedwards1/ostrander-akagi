@@ -6,7 +6,7 @@ import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Approach",
   description:
-    "How Fogline Architecture works: site study, design, permits including coastal review, construction administration, and fees for custom homes in Marin County.",
+    "How Ostrander Akagi Architects works: site study, design, permits including coastal review, construction administration, and fees for custom homes in Marin County.",
   path: "/approach",
   image: "/images/framing.jpg",
 });

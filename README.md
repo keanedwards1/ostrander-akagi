@@ -1,6 +1,6 @@
-# Fogline Architecture
+# Ostrander Akagi Architects
 
-Concept website for **Fogline Architecture**, an invented residential studio in Sausalito designing houses across Marin County and San Francisco. Built with Next.js 16 (App Router, Cache Components) and Tailwind CSS v4, ready for Vercel.
+Concept website for **Ostrander Akagi Architects**, an invented residential studio in Sausalito designing houses across Marin County and San Francisco. Built with Next.js 16 (App Router, Cache Components) and Tailwind CSS v4, ready for Vercel.
 
 > Everything about the firm is fictional: name, people, projects, quotes, address (no street number), phone (reserved 555-01xx range), email and domain (reserved `.example` TLD). The photographs show real buildings by other designers. Replace them before this site represents a real practice.
 
@@ -38,7 +38,7 @@ Run `npx playwright install chromium` once before the first test run.
 - `content/projects.ts`, `content/journal.ts`: all project and article copy.
 - `content/photos.ts`: the single photo manifest (source, author, licence, alt text, focal point). It drives `/credits`, and tests fail if anything is missing.
 - `scripts/fetch-images.ts`: downloads every photo, applies the shared colour grade (muted, matte, slightly cool) and writes `public/images/*` and `content/photo-meta.json` (sizes and blur placeholders). Run `npm run images`.
-- `scripts/draw-logo.ts`: the seeded pen engine that draws the logo mark, the "FOGLINE" architect's lettering and the hillside section sketch. It writes `components/brand/drawings.ts`, the favicon, the apple icon and `public/brand/*`.
+- `scripts/draw-logo.ts`: the seeded pen engine that draws the logo mark, the "OSTRANDER AKAGI" architect's lettering and the hillside section sketch. It writes `components/brand/drawings.ts`, the favicon, the apple icon and `public/brand/*`.
 - `app/globals.css`: design tokens (plan-set palette, fluid type scale, grid) and component classes.
 
 ## Design system
@@ -51,7 +51,7 @@ Run `npx playwright install chromium` once before the first test run.
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. `https://foglinearchitecture.com`. Required for correct canonicals, sitemap and Open Graph. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. `https://ostranderakagi.com`. Required for correct canonicals, sitemap and Open Graph. |
 | `RESEND_API_KEY` | Sends project briefs by email via Resend. Without it, briefs are logged to the server console. |
 | `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Recipient, and a verified sender address. |
 

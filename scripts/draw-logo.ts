@@ -1,5 +1,5 @@
 /**
- * Pen-drawing engine for the Fogline identity.
+ * Pen-drawing engine for the Ostrander Akagi identity.
  *
  * Every line is drawn the way an architect drafts by hand: each stroke is its
  * own line, ends overshoot their corners, and the pen wanders very slightly
@@ -178,36 +178,41 @@ function drawMark(scale = 1) {
 }
 
 // ── Architect's lettering ───────────────────────────────────────────────────
-type Glyph = { w: number; strokes: (x: number) => Pt[][]; arcs?: (x: number) => Pt[][] };
+type Glyph = { w: number; strokes?: (x: number) => Pt[][]; arcs?: (x: number) => Pt[][] };
 const H = 14; // cap height
 const BAR = 6.1; // crossbars sit just above centre, in the drafting tradition
 const glyphs: Record<string, Glyph> = {
-  F: {
-    w: 7.6,
+  O: { w: 12.4, arcs: (x) => [arcPts(x + 6.2, H / 2, 6.2, 7.05, -100, 268, 36)] },
+  S: {
+    w: 9,
+    // one continuous stroke: upper bowl anticlockwise, lower bowl clockwise
+    arcs: (x) => [
+      arcPts(x + 4.5, 3.55, 4.4, 3.55, -28, -270, 20).concat(arcPts(x + 4.5, 10.45, 4.5, 3.55, -90, 152, 22).slice(1)),
+    ],
+  },
+  T: {
+    w: 9,
+    strokes: (x) => [
+      [[x, 0], [x + 9, 0]],
+      [[x + 4.5, 0], [x + 4.5, H]],
+    ],
+  },
+  R: {
+    w: 8.4,
     strokes: (x) => [
       [[x, 0], [x, H]],
-      [[x, 0], [x + 7.6, 0]],
-      [[x, BAR], [x + 6, BAR]],
+      [[x + 4.2, 6.5], [x + 8.4, H]],
     ],
+    arcs: (x) => [[[x, 0], [x + 4.6, 0], ...arcPts(x + 4.6, 3.25, 3.4, 3.25, -90, 90, 14).slice(1), [x, 6.5]]],
   },
-  O: { w: 12.4, strokes: () => [], arcs: (x) => [arcPts(x + 6.2, H / 2, 6.2, 7.05, -100, 268, 36)] },
-  G: {
-    w: 12,
+  A: {
+    w: 10,
     strokes: (x) => [
-      [[x + 12.1, 7.9], [x + 7.6, 7.9]],
-      [[x + 12.1, 7.9], [x + 12.1, 13.2]],
-    ],
-    // open C: starts at the upper right, sweeps over the top and round to the right middle
-    arcs: (x) => [arcPts(x + 6.1, H / 2, 6.1, 7.05, -42, -356, 34)],
-  },
-  L: {
-    w: 7.4,
-    strokes: (x) => [
-      [[x, 0], [x, H]],
-      [[x, H], [x + 7.4, H]],
+      [[x, H], [x + 5, 0]],
+      [[x + 5, 0], [x + 10, H]],
+      [[x + 2.2, 9.3], [x + 7.8, 9.3]],
     ],
   },
-  I: { w: 0, strokes: (x) => [[[x, 0], [x, H]]] },
   N: {
     w: 10,
     strokes: (x) => [
@@ -215,6 +220,11 @@ const glyphs: Record<string, Glyph> = {
       [[x, 0], [x + 10, H]],
       [[x + 10, H], [x + 10, 0]],
     ],
+  },
+  D: {
+    w: 9.4,
+    strokes: (x) => [[[x, 0], [x, H]]],
+    arcs: (x) => [[[x, 0], [x + 3.8, 0], ...arcPts(x + 3.8, 7, 5.6, 7, -90, 90, 24).slice(1), [x, H]]],
   },
   E: {
     w: 7.6,
@@ -225,154 +235,290 @@ const glyphs: Record<string, Glyph> = {
       [[x, H], [x + 7.6, H]],
     ],
   },
+  K: {
+    w: 8.6,
+    strokes: (x) => [
+      [[x, 0], [x, H]],
+      [[x + 8.6, 0], [x + 0.3, 8.4]],
+      [[x + 3.3, 5.5], [x + 8.6, H]],
+    ],
+  },
+  G: {
+    w: 12,
+    strokes: (x) => [
+      [[x + 12.1, 7.9], [x + 7.6, 7.9]],
+      [[x + 12.1, 7.9], [x + 12.1, 13.2]],
+    ],
+    arcs: (x) => [arcPts(x + 6.1, H / 2, 6.1, 7.05, -42, -356, 34)],
+  },
+  I: { w: 0, strokes: (x) => [[[x, 0], [x, H]]] },
 };
 
-function drawWord(word: string, tracking = 6.2) {
-  strokeSeed = 301;
+function drawWord(word: string, seed: number, tracking = 5.2) {
+  strokeSeed = seed;
   const paths: string[] = [];
   let x = 1.5;
   for (const ch of word) {
+    if (ch === " ") {
+      x += 9;
+      continue;
+    }
     const g = glyphs[ch];
-    for (const s of g.strokes(x)) paths.push(pen(s, { wobble: 0.16, overshoot: 0.85, step: 1, freq: 0.3 }));
-    for (const a of g.arcs?.(x) ?? []) paths.push(pen(a, { wobble: 0.18, step: 0.9, freq: 0.3 }));
+    if (!g) throw new Error(`No glyph for "${ch}"`);
+    for (const s of g.strokes?.(x) ?? []) paths.push(pen(s, { wobble: 0.15, overshoot: 0.8, step: 1, freq: 0.3 }));
+    for (const a of g.arcs?.(x) ?? []) paths.push(pen(a, { wobble: 0.16, step: 0.9, freq: 0.3 }));
     x += g.w + tracking;
   }
   const width = x - tracking + 1.5;
   return { viewBox: `0 -1.6 ${fmt(width)} ${H + 3.2}`, width, height: H + 3.2, paths };
 }
 
-// ── The hillside section sketch ─────────────────────────────────────────────
+// ── Building section A–A ────────────────────────────────────────────────────
+/*
+ * A hand-drafted building section at 1/8" = 1'-0" (8 units = 1 ft), drawn to
+ * real drafting conventions: graded line weights, solid poché for everything
+ * cut, a dashed existing grade, earth hatching, grid bubbles, level datums,
+ * dimension strings, notes with leaders and a drawing title.
+ */
+type Kind = "cut" | "beyond" | "light" | "hatch" | "grid" | "dash" | "fog" | "glass" | "poche";
+type Line = { d: string; kind: Kind };
+type Label = { x: number; y: number; text: string; anchor: "start" | "middle" | "end"; size?: number; weight?: number };
+
 function drawSection() {
   strokeSeed = 900;
-  const lines: { d: string; kind: "major" | "minor" | "hatch" | "fog" | "dash" }[] = [];
-  const L = (d: string, kind: (typeof lines)[number]["kind"] = "major") => lines.push({ d, kind });
+  const lines: Line[] = [];
+  const labels: Label[] = [];
+  const L = (d: string, kind: Kind) => lines.push({ d, kind });
+  const T = (x: number, y: number, text: string, anchor: Label["anchor"] = "start", size = 7, weight = 500) =>
+    labels.push({ x, y, text, anchor, size, weight });
+  // straightedge line: nearly true, crossing slightly at the ends like hand drafting
+  const rule = (a: Pt, b: Pt, kind: Kind, over = 2.2) => L(pen([a, b], { wobble: 0.12, overshoot: over, step: 3 }), kind);
+  const poly = (pts: Pt[]) =>
+    L(`M${pts.map((p) => `${fmt(p[0])} ${fmt(p[1])}`).join("L")}Z`, "poche");
+  const rect = (x0: number, y0: number, x1: number, y1: number) => poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
 
-  // Ground: a Marin hillside falling to the right
-  const ground: Pt[] = [
-    [0, 150], [60, 156], [120, 166], [180, 182], [240, 196], [300, 214], [360, 236], [420, 252],
-    [480, 270], [540, 292], [600, 310],
-  ];
-  const groundY = (x: number) => {
-    for (let i = 1; i < ground.length; i++) {
-      if (x <= ground[i][0]) {
-        const [x0, y0] = ground[i - 1];
-        const [x1, y1] = ground[i];
-        return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
-      }
-    }
-    return ground[ground.length - 1][1];
+  const FT = 8;
+  const gA = 196, gB = 326, gC = 456, gD = 516; // structural grid
+  const L1 = 300; // lower level 0'-0"
+  const L2 = L1 - 11 * FT; // 212 — upper level +11'-0"
+  const t = 9; // slab depth
+  const roofL = L2 - 12 * FT; // 116 at grid A
+  const roofR = roofL - 14; // shed roof rises toward the view
+  const roofAt = (x: number) => roofL + ((roofR - roofL) * (x - gA)) / (gC - gA);
+
+  // ── Ground ───────────────────────────────────────────────────────────────
+  const grade = (x: number) => {
+    const base = x < gA ? L2 + 2 - (gA - x) * 0.17 : x < gD ? L2 + 2 + (x - gA) * 0.29 : L1 + 4 + (x - gD) * 0.3;
+    return base + Math.sin(x / 37) * 1.6;
   };
+  const gradePts = (x0: number, x1: number): Pt[] => {
+    const pts: Pt[] = [];
+    for (let x = x0; x <= x1; x += 6) pts.push([x, grade(x)]);
+    pts.push([x1, grade(x1)]);
+    return pts;
+  };
+  L(pen(gradePts(0, gA), { wobble: 0.35, step: 3, freq: 0.08 }), "cut");
+  L(pen(gradePts(gD, 720), { wobble: 0.35, step: 3, freq: 0.08 }), "cut");
+  L(pen(gradePts(gA, gD), { wobble: 0.2, step: 3 }), "dash"); // existing grade, removed
+  // earth hatching in a band beneath grade
+  const hatchBand = (x0: number, x1: number, top: (x: number) => number) => {
+    for (let x = x0 + 4; x < x1; x += 6.5) L(pen([[x, top(x) + 1.5], [x - 7, top(x) + 9.5]], { wobble: 0.08, step: 3 }), "hatch");
+  };
+  hatchBand(0, gA - 6, grade);
+  hatchBand(gD + 8, 720, grade);
 
-  // Building envelope (the house is cut into the slope, never sitting on it)
-  const ux0 = 196; // uphill wall, where the ground meets the upper floor
-  const uFloor = groundY(ux0); // ≈ 186
-  const step = 300; // retaining wall between the two levels
-  const lx1 = 452; // downhill wall
-  const lFloor = groundY(lx1) - 6; // lower floor sits just above grade on the downhill side
-  const uRoofL = uFloor - 70;
-  const uRoofR = uFloor - 84;
-  const ux1 = 352;
+  // ── Concrete: footings, retaining wall, slab on grade (cut = poché) ──────
+  rect(gA - 10, L2 + t, gA + 16, L2 + t + 12); // footing at A
+  rect(gB - 8, L2 + t, gB, L1 + t); // board-formed retaining wall at B
+  rect(gB - 26, L1 + t, gB + 12, L1 + t + 12); // its footing
+  rect(gB, L1, gD + 4, L1 + t); // lower slab on grade
+  rect(gD - 14, L1 + t, gD + 8, L1 + t + 12); // footing at D
+  hatchBand(gA + 18, gB - 28, () => L2 + t);
+  hatchBand(gB + 14, gD - 16, () => L1 + t);
+  for (let y = L2 + t + 16; y < L1; y += 8) L(pen([[gB - 10, y], [gB - 17, y + 7]], { wobble: 0.08 }), "hatch");
 
-  // ground, interrupted by the building
-  L(pen(ground.filter((p) => p[0] < ux0).concat([[ux0, uFloor]]), { wobble: 0.9, step: 4, freq: 0.06 }));
-  L(pen([[lx1, groundY(lx1)], ...ground.filter((p) => p[0] > lx1)], { wobble: 0.9, step: 4, freq: 0.06 }));
-  // excavation line: under the upper slab, down the retaining wall, under the lower slab
-  const cut: Pt[] = [[ux0, uFloor + 8], [step, uFloor + 8], [step, lFloor + 8], [lx1, lFloor + 8]];
-  L(pen(cut, { wobble: 0.5, step: 3 }));
-  // earth hatching: natural grade outside, and beneath the cut
-  for (let x = 8; x < 600; x += 11) {
-    if (x >= ux0 - 4 && x <= lx1 + 4) continue;
-    const y = groundY(x) + 4;
-    L(pen([[x, y], [x - 7, y + 9]], { wobble: 0.25, step: 2 }), "hatch");
+  // ── Upper level slab (stair opening between 350 and 442) ─────────────────
+  const sTop = 350, sBot = 442;
+  rect(gA, L2, sTop, L2 + t);
+  rect(sBot, L2, gD + 4, L2 + t);
+
+  // ── Upper volume walls ───────────────────────────────────────────────────
+  const clerestoryTop = roofAt(gA) + 4, clerestoryBot = clerestoryTop + 22;
+  rect(gA, clerestoryBot, gA + 6, L2); // uphill timber wall (cut)
+  rect(gA, roofAt(gA) + 2, gA + 6, clerestoryTop); // header above clerestory
+  rule([gA + 1.5, clerestoryTop], [gA + 1.5, clerestoryBot], "glass", 0);
+  rule([gA + 4.5, clerestoryTop], [gA + 4.5, clerestoryBot], "glass", 0);
+  // downhill wall at C: full-height glass between a head and a sill
+  const headC = roofAt(gC) + 13;
+  rect(gC - 2, roofAt(gC) + 2, gC + 4, headC);
+  rule([gC, headC], [gC, L2], "glass", 0);
+  rule([gC + 2.5, headC], [gC + 2.5, L2], "glass", 0);
+  rule([gC - 2, (headC + L2) / 2], [gC + 4, (headC + L2) / 2], "glass", 0); // transom bar
+  // roof: deep overhang to the south shades summer sun, admits winter sun
+  const ovL = gA - 26, ovR = gC + 50;
+  poly([
+    [ovL, roofAt(ovL)],
+    [ovR, roofAt(ovR)],
+    [ovR, roofAt(ovR) + 11],
+    [ovL, roofAt(ovL) + 11],
+  ]);
+  rule([ovL - 1, roofAt(ovL) - 2.5], [ovR + 1, roofAt(ovR) - 2.5], "beyond", 1.5); // standing seam line
+
+  // ── Lower volume: glazing at D, terrace guard above ──────────────────────
+  rule([gD, L2 + t], [gD, L1], "glass", 0);
+  rule([gD + 2.5, L2 + t], [gD + 2.5, L1], "glass", 0);
+  rule([gD - 1, L2 - 28], [gD - 1, L2], "glass", 0); // glass guard, 42"
+  rule([gD + 1.5, L2 - 28], [gD + 1.5, L2], "glass", 0);
+  rule([gD - 3, L2 - 28], [gD + 4, L2 - 28], "cut", 0); // cap
+
+  // ── Stair: 12 risers between levels, cut profile + stringer ──────────────
+  const risers = 12, rise = (L1 - L2) / risers, run = (sBot - sTop) / risers;
+  const stair: Pt[] = [[sTop, L2]];
+  for (let i = 0; i < risers; i++) {
+    const x = sTop + i * run, y = L2 + i * rise;
+    stair.push([x, y + rise], [x + run, y + rise]);
   }
-  for (let x = ux0 + 6; x < step; x += 10) L(pen([[x, uFloor + 12], [x - 6, uFloor + 20]], { wobble: 0.2 }), "hatch");
-  for (let x = step + 8; x < lx1; x += 10) L(pen([[x, lFloor + 12], [x - 6, lFloor + 20]], { wobble: 0.2 }), "hatch");
-  for (let y = uFloor + 16; y < lFloor; y += 10) L(pen([[step - 4, y], [step - 10, y + 7]], { wobble: 0.2 }), "hatch");
+  L(pen(stair, { wobble: 0.05, step: 2 }), "cut");
+  rule([sTop, L2 + t], [sBot - run, L1], "cut", 0); // stringer underside
+  rule([sTop + 2, L2 - 28], [sBot - 4, L1 - 28], "light", 0); // handrail
+  rule([sTop, L2], [sTop, L2 - 28], "beyond", 0); // guard post at the opening
 
-  // Upper volume (living): shed roof rising toward the view
-  L(pen([[ux0, uFloor + 8], [ux0, uRoofL]], { overshoot: 4, wobble: 0.5 }));
-  L(pen([[ux0 - 16, uRoofL + 2.4], [ux1 + 24, uRoofR - 2]], { overshoot: 3, wobble: 0.6 }));
-  L(pen([[ux0 - 14, uRoofL + 7.4], [ux1 + 22, uRoofR + 3.4]], { overshoot: 2, wobble: 0.5 }), "minor");
-  L(pen([[ux1, uRoofR + 3], [ux1, uFloor]], { overshoot: 3, wobble: 0.5 }));
-  L(pen([[ux0, uFloor], [lx1 + 52, uFloor]], { overshoot: 4, wobble: 0.5 }));
-  for (const gx of [304, 328]) L(pen([[gx, uRoofR + 5], [gx, uFloor - 2]], { wobble: 0.3 }), "minor");
-
-  // Lower volume (sleeping), stepping down the slope; its roof is the terrace
-  L(pen([[step, uFloor], [step, lFloor + 8]], { overshoot: 2, wobble: 0.45 }));
-  L(pen([[lx1, uFloor], [lx1, lFloor + 8]], { overshoot: 4, wobble: 0.5 }));
-  L(pen([[step, lFloor], [lx1, lFloor]], { overshoot: 4, wobble: 0.5 }));
-  for (const gx of [408, 430]) L(pen([[gx, uFloor + 4], [gx, lFloor - 2]], { wobble: 0.3 }), "minor");
-  // terrace rail
-  L(pen([[lx1 + 48, uFloor], [lx1 + 48, uFloor - 18]], { wobble: 0.3, overshoot: 1 }), "minor");
-  L(pen([[ux1 + 30, uFloor - 18], [lx1 + 50, uFloor - 18]], { wobble: 0.3, overshoot: 2 }), "minor");
-
-  // A person on the terrace, for scale
-  const px = 484, py = uFloor;
-  L(pen(arcPts(px, py - 33, 2.8, 3, 0, 360, 12), { wobble: 0.1, step: 0.6 }), "minor");
-  L(pen([[px, py - 30], [px, py - 13]], { wobble: 0.15 }), "minor");
-  L(pen([[px, py - 13], [px - 3.5, py]], { wobble: 0.15 }), "minor");
-  L(pen([[px, py - 13], [px + 3.5, py]], { wobble: 0.15 }), "minor");
-  L(pen([[px - 6, py - 24], [px + 6, py - 22]], { wobble: 0.15 }), "minor");
-
-  // A redwood up-slope and a coast live oak down-slope
-  const rx = 64, ry = groundY(64);
-  L(pen([[rx, ry], [rx + 1, ry - 136]], { wobble: 0.5, overshoot: 4 }));
-  for (let i = 0; i < 9; i++) {
-    const y = ry - 20 - i * 12.5;
-    const spread = 30 - i * 3;
-    L(pen([[rx - spread, y + 9], [rx, y - 2], [rx + spread, y + 8]], { wobble: 0.7, step: 3 }), "minor");
+  // ── Beyond: kitchen, pendants, bed — light lines ─────────────────────────
+  const counter = (x0: number, x1: number, h: number, base: number) => {
+    rule([x0, base], [x0, base - h], "light", 0);
+    rule([x1, base], [x1, base - h], "light", 0);
+    rule([x0 - 2, base - h], [x1 + 2, base - h], "light", 0);
+  };
+  counter(222, 284, 24, L2); // kitchen island, 36"
+  for (const px of [238, 268]) {
+    rule([px, roofAt(px) + 11], [px, L2 - 50], "light", 0);
+    L(pen(arcPts(px, L2 - 50, 4, 3, 180, 360, 8), { wobble: 0 }), "light");
   }
-  const ox = 552, oy = groundY(552);
-  L(pen([[ox, oy], [ox - 2, oy - 36], [ox - 14, oy - 52]], { wobble: 0.5 }));
-  L(pen([[ox - 2, oy - 36], [ox + 12, oy - 50]], { wobble: 0.5 }));
+  counter(462, 506, 14, L1); // bed
+  rule([462, L1 - 14], [462, L1 - 28], "light", 0); // headboard
+  rule([406, roofAt(406) + 11], [406, L2], "light", 0); // beyond: mullion of side window
+
+  // ── Landscape: redwood uphill, coast live oak downhill (elevation, light) ─
+  const rx = 46, ry = grade(46);
+  rule([rx, ry], [rx + 1, ry - 150], "beyond", 4);
+  for (let i = 0; i < 10; i++) {
+    const y = ry - 22 - i * 13;
+    const spread = 25 - i * 2.1;
+    L(pen([[rx - spread, y + 9], [rx, y - 2], [rx + spread, y + 8]], { wobble: 0.5, step: 3 }), "light");
+  }
+  const ox = 590, oy = grade(590);
+  L(pen([[ox, oy], [ox - 2, oy - 30], [ox - 13, oy - 46]], { wobble: 0.4 }), "beyond");
+  L(pen([[ox - 2, oy - 30], [ox + 12, oy - 44]], { wobble: 0.4 }), "beyond");
   const canopy: Pt[] = [];
-  for (let i = 0; i <= 30; i++) {
-    const a = (Math.PI * 2 * i) / 30;
-    const r = 28 + Math.sin(i * 2.3) * 3.5;
-    canopy.push([ox + Math.cos(a) * r * 1.35, oy - 66 + Math.sin(a) * r * 0.72]);
+  for (let i = 0; i <= 34; i++) {
+    const a = (Math.PI * 2 * i) / 34;
+    const r = 24 + Math.sin(i * 2.3) * 2.6;
+    canopy.push([ox + Math.cos(a) * r * 1.45, oy - 60 + Math.sin(a) * r * 0.7]);
   }
-  L(pen(canopy, { wobble: 0.9, step: 4, freq: 0.15 }), "minor");
+  L(pen(canopy, { wobble: 0.7, step: 4, freq: 0.15 }), "light");
 
-  // Fog rolling in from the west
-  L(pen(wavePts(0, 240, 66, 4, 1.4, 0.4), { wobble: 1, step: 4 }), "fog");
-  L(pen(wavePts(24, 280, 82, 3, 1.2, 1.7), { wobble: 1, step: 4 }), "fog");
-  L(pen(wavePts(0, 170, 97, 3, 0.9, 2.6), { wobble: 1, step: 4 }), "fog");
+  // ── Climate: marine layer and the two solstice suns ──────────────────────
+  L(pen(wavePts(0, 168, 52, 3.5, 1.3, 0.4), { wobble: 0.8, step: 4 }), "fog");
+  L(pen(wavePts(12, 186, 66, 3, 1.1, 1.8), { wobble: 0.8, step: 4 }), "fog");
+  L(pen(wavePts(0, 120, 80, 2.5, 0.8, 2.6), { wobble: 0.8, step: 4 }), "fog");
+  rule([128, 96], [176, 96], "light", 0);
+  L(pen([[171, 93], [176, 96], [171, 99]], { wobble: 0 }), "light");
+  T(64, 40, "MARINE LAYER", "start", 6.5);
+  T(128, 106, "PREVAILING WIND", "start", 5.5);
 
-  // Winter sun: a long dashed ray into the upper glazing
-  const hit: Pt = [316, 148];
-  L(pen([[590, 2], hit], { wobble: 0.3, step: 6 }), "dash");
-  L(pen(arcPts(hit[0], hit[1], 58, 58, -28, 0, 8), { wobble: 0.2, step: 3 }), "minor");
-  L(pen([[hit[0], hit[1]], [hit[0] + 64, hit[1]]], { wobble: 0.15 }), "minor");
+  const tip: Pt = [ovR, roofAt(ovR) + 11];
+  const winterSlope = Math.tan((28 * Math.PI) / 180);
+  const land: Pt = [tip[0] - (L2 - tip[1]) / winterSlope, L2];
+  const wStart: Pt = [700, tip[1] - (700 - tip[0]) * winterSlope];
+  L(`M${fmt(wStart[0])} ${fmt(wStart[1])}L${fmt(land[0])} ${fmt(land[1])}`, "dash");
+  const summerSlope = Math.tan((76 * Math.PI) / 180);
+  const sStart: Pt = [tip[0] + (tip[1] - 8) / summerSlope, 8];
+  const sEnd: Pt = [tip[0] - 14 / summerSlope, tip[1] + 14];
+  L(`M${fmt(sStart[0])} ${fmt(sStart[1])}L${fmt(sEnd[0])} ${fmt(sEnd[1])}`, "dash");
+  L(pen(arcPts(land[0], land[1], 30, 30, -28, 0, 8), { wobble: 0 }), "light");
+  T(land[0] + 33, land[1] - 12, "28°", "start", 6);
+  T(706, wStart[1] + 12, "WINTER SOLSTICE 28°", "end", 6);
+  T(sStart[0] + 6, 12, "SUMMER SOLSTICE 76°", "start", 6);
 
-  // Floor-to-floor dimension
-  const dx = 150;
-  L(pen([[dx - 12, uFloor], [ux0 - 8, uFloor]], { wobble: 0.2 }), "minor");
-  L(pen([[dx - 12, lFloor], [step - 8, lFloor]], { wobble: 0.2 }), "minor");
-  L(pen([[dx, uFloor], [dx, lFloor]], { wobble: 0.2, overshoot: 4 }), "minor");
-  for (const y of [uFloor, lFloor]) L(pen([[dx - 5, y + 5], [dx + 5, y - 5]], { wobble: 0.1 }), "minor");
+  // ── Grid bubbles ─────────────────────────────────────────────────────────
+  const grids: [string, number][] = [["A", gA], ["B", gB], ["C", gC], ["D", gD]];
+  for (const [g, x] of grids) {
+    L(pen(arcPts(x, 120 - 104, 7, 7, 0, 360, 20), { wobble: 0 }), "light");
+    L(`M${x} 23V392`, "grid");
+    T(x, 18.6, g, "middle", 7, 600);
+  }
 
-  return {
-    viewBox: "0 0 600 330",
-    lines,
-    labels: [
-      { x: dx - 8, y: (uFloor + lFloor) / 2 + 3, text: "11′-0″", anchor: "end" },
-      { x: 470, y: 14, text: "WINTER SUN 28°", anchor: "end" },
-      { x: 288, y: 85, text: "MARINE LAYER", anchor: "start" },
-      { x: ox, y: 322, text: "COAST LIVE OAK", anchor: "middle" },
-      { x: rx + 40, y: ry - 128, text: "REDWOOD", anchor: "start" },
-    ],
+  // ── Level datums (right) ─────────────────────────────────────────────────
+  const datum = (y: number, name: string, value: string) => {
+    L(`M${gD + 26} ${y}H704`, "grid");
+    L(pen(arcPts(668, y, 4, 4, 0, 360, 16), { wobble: 0 }), "light");
+    L(`M668 ${y}L668 ${y - 4}A4 4 0 0 1 672 ${y}Z`, "poche");
+    L(`M668 ${y}L668 ${y + 4}A4 4 0 0 1 664 ${y}Z`, "poche");
+    T(676, y - 2.5, name, "start", 6, 600);
+    T(676, y + 8, value, "start", 6);
   };
+  datum(roofAt(gC) - 1, "ROOF", "+23′-0″");
+  datum(L2, "LEVEL 2", "+11′-0″");
+  datum(L1, "LEVEL 1", "0′-0″");
+
+  // ── Dimensions ───────────────────────────────────────────────────────────
+  const tick = (x: number, y: number) => rule([x - 3, y + 3], [x + 3, y - 3], "beyond", 0);
+  const dx = 548;
+  rule([dx, L1], [dx, roofAt(gC)], "light", 3);
+  for (const y of [L1, L2, roofAt(gC)]) tick(dx, y);
+  T(dx - 3, (L1 + L2) / 2 + 2, "11′-0″", "end", 6);
+  T(dx - 3, (L2 + roofAt(gC)) / 2 + 2, "12′-0″", "end", 6);
+  const dy = 384;
+  rule([gA, dy], [gD, dy], "light", 3);
+  for (const x of [gA, gB, gC, gD]) tick(x, dy);
+  T((gA + gB) / 2, dy - 3, "16′-3″", "middle", 6);
+  T((gB + gC) / 2, dy - 3, "16′-3″", "middle", 6);
+  T((gC + gD) / 2, dy - 3, "7′-6″", "middle", 6);
+
+  // ── Room names and notes with leaders ────────────────────────────────────
+  T(250, 150, "LIVING / KITCHEN", "start", 6.5, 600);
+  T(468, 252, "BEDROOM", "start", 6.5, 600);
+  T(486, 200, "TERRACE", "middle", 6.5, 600);
+  const note = (text: string, tx: number, ty: number, to: Pt, anchor: Label["anchor"] = "start") => {
+    const lx = anchor === "end" ? tx + 2 : tx - 2;
+    rule([lx, ty - 2.5], to, "light", 0);
+    L(pen(arcPts(to[0], to[1], 1.2, 1.2, 0, 360, 8), { wobble: 0 }), "poche");
+    T(tx, ty, text, anchor, 5.8);
+  };
+  note("STANDING SEAM ROOF, CLASS A", 252, 88, [300, roofAt(300) + 2]);
+  note("CEDAR RAINSCREEN", 146, 152, [gA, 170], "end");
+  note("CLERESTORY", 146, 128, [gA + 3, (clerestoryTop + clerestoryBot) / 2], "end");
+  note("BOARD-FORMED CONC. RETAINING WALL", 250, 332, [gB - 8, 292]);
+  note("COAST LIVE OAK", 632, 240, [ox + 22, oy - 64]);
+  note("REDWOOD", 12, 246, [rx + 2, ry - 34]);
+
+  // ── Drawing title ────────────────────────────────────────────────────────
+  L(pen(arcPts(14, 414, 9.5, 9.5, 0, 360, 24), { wobble: 0 }), "beyond");
+  L("M4.5 414H23.5", "light");
+  T(14, 411.5, "1", "middle", 6.5, 600);
+  T(14, 420.5, "A-301", "middle", 3.9);
+  T(30, 412, "SECTION A–A", "start", 9, 600);
+  L("M30 416H310", "cut");
+  T(30, 425, "HILLSIDE HOUSE, MILL VALLEY", "start", 6);
+  T(310, 425, "SCALE 1/8″ = 1′-0″", "end", 6);
+
+  return { viewBox: "0 0 720 432", lines, labels };
 }
 
 // ── Write outputs ───────────────────────────────────────────────────────────
 const root = path.resolve(import.meta.dirname, "..");
 const mark = drawMark();
-const word = drawWord("FOGLINE");
+const line1 = drawWord("OSTRANDER", 301);
+const line2 = drawWord("AKAGI", 401);
+const wordmark = drawWord("OSTRANDER AKAGI", 501);
 const section = drawSection();
 
 const ts = `// Generated by scripts/draw-logo.ts — do not edit by hand.
 export const mark = ${JSON.stringify(mark)} as const;
-export const wordmark = ${JSON.stringify(word)} as const;
+/** Two-line lockup lettering. */
+export const lettering = ${JSON.stringify([line1, line2])} as const;
+/** Single-line lettering for the footer signature. */
+export const wordmark = ${JSON.stringify(wordmark)} as const;
 export const section = ${JSON.stringify(section)} as const;
 `;
 fs.mkdirSync(path.join(root, "components/brand"), { recursive: true });
@@ -380,42 +526,41 @@ fs.writeFileSync(path.join(root, "components/brand/drawings.ts"), ts);
 
 const ink = "#121212";
 const vellum = "#F5F4EF";
+const g = (inner: string) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
 const markPaths = (stroke: string, sw: number) =>
   [mark.ridge, ...mark.house, ...mark.fog]
     .map((d, i) => `<path d="${d}" stroke="${stroke}" stroke-width="${i === 0 ? sw * 0.8 : sw}"/>`)
     .join("");
-const g = (inner: string) =>
-  `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</g>`;
 
-const markSvg = (stroke: string, sw = 1.7) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}">${g(markPaths(stroke, sw))}</svg>`;
+/** Lockup geometry shared with components/brand/Logo.tsx */
+const CAP = 21; // cap height of the lettering, in mark units
+const s = CAP / H;
+const lineGap = 9;
+const textTop = (64 - (CAP * 2 + lineGap)) / 2;
+const textX = 64 + 14;
+const lockupW = textX + Math.max(line1.width, line2.width) * s;
+const letterG = (l: typeof line1, y: number, stroke: string) =>
+  `<g transform="translate(${textX} ${fmt(y)}) scale(${fmt(s)})">${g(
+    l.paths.map((d) => `<path d="${d}" stroke="${stroke}" stroke-width="1.3"/>`).join(""),
+  )}</g>`;
+const lockupSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(lockupW)} 64">${g(markPaths(ink, 1.7))}${letterG(line1, textTop, ink)}${letterG(line2, textTop + CAP + lineGap, ink)}</svg>`;
 
-// Favicon: heavier strokes on a vellum tile so it reads at 16px in any tab colour
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="${vellum}"/><g transform="translate(-1.5 -4) scale(1.05)">${g(
   [...mark.house.slice(0, 4), mark.fog[0], mark.ridge]
     .map((d, i) => `<path d="${d}" stroke="${ink}" stroke-width="${i === 5 ? 2.6 : 3.6}"/>`)
     .join(""),
 )}</g></svg>`;
 
-const wordSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${word.viewBox}">${g(
-  word.paths.map((d) => `<path d="${d}" stroke="${ink}" stroke-width="0.95"/>`).join(""),
-)}</svg>`;
-
-const lockupW = 64 + 18 + word.width * 2.1;
-const lockupSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(lockupW)} 64">${g(markPaths(ink, 1.7))}<g transform="translate(82 ${fmt(32 - (word.height * 2.1) / 2 + 1.6 * 2.1)}) scale(2.1)">${g(
-  word.paths.map((d) => `<path d="${d}" stroke="${ink}" stroke-width="0.95"/>`).join(""),
-)}</g></svg>`;
-
 fs.mkdirSync(path.join(root, "public/brand"), { recursive: true });
-fs.writeFileSync(path.join(root, "public/brand/fogline-mark.svg"), markSvg(ink));
-fs.writeFileSync(path.join(root, "public/brand/fogline-wordmark.svg"), wordSvg);
-fs.writeFileSync(path.join(root, "public/brand/fogline-lockup.svg"), lockupSvg);
+for (const f of ["fogline-mark.svg", "fogline-wordmark.svg", "fogline-lockup.svg"]) {
+  const old = path.join(root, "public/brand", f);
+  if (fs.existsSync(old)) fs.unlinkSync(old);
+}
+fs.writeFileSync(path.join(root, "public/brand/mark.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${mark.viewBox}">${g(markPaths(ink, 1.7))}</svg>`);
+fs.writeFileSync(path.join(root, "public/brand/lockup.svg"), lockupSvg);
 fs.writeFileSync(path.join(root, "app/icon.svg"), iconSvg);
-await sharp(Buffer.from(iconSvg.replace('rx="12"', 'rx="0"')))
-  .resize(180, 180)
-  .png()
-  .toFile(path.join(root, "app/apple-icon.png"));
+await sharp(Buffer.from(iconSvg.replace('rx="12"', 'rx="0"'))).resize(180, 180).png().toFile(path.join(root, "app/apple-icon.png"));
 await sharp(Buffer.from(iconSvg)).resize(512, 512).png().toFile(path.join(root, "public/brand/icon-512.png"));
 await sharp(Buffer.from(iconSvg)).resize(192, 192).png().toFile(path.join(root, "public/brand/icon-192.png"));
 
-console.log("mark, wordmark, section, icons written");
+console.log("mark, lettering, section, icons written");

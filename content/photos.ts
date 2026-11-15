@@ -12,7 +12,7 @@
  * under the same terms.
  *
  * NOTE: the buildings shown are real buildings by other designers, used to
- * illustrate the invented Fogline studio. Replace before representing a
+ * illustrate the invented Ostrander Akagi studio. Replace before representing a
  * real practice.
  */
 

@@ -70,7 +70,7 @@ export async function submitBrief(_prev: BriefState, formData: FormData): Promis
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM_EMAIL ?? `Fogline website <onboarding@resend.dev>`,
+        from: process.env.CONTACT_FROM_EMAIL ?? `Ostrander Akagi website <onboarding@resend.dev>`,
         to: [to],
         reply_to: b.email,
         subject: `Project brief — ${b.type}, ${b.location}`,

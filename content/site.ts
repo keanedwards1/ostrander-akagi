@@ -1,20 +1,20 @@
 /**
- * Studio-wide facts. Fogline is an invented practice: every name, number and
+ * Studio-wide facts. Ostrander Akagi is an invented practice: every name, number and
  * address here is a placeholder to be replaced before launch.
  *  - Phone uses the reserved 555-01xx range.
  *  - The domain uses the reserved `.example` TLD until a real one is chosen.
  */
 export const site = {
-  name: "Fogline Architecture",
-  shortName: "Fogline",
-  legalName: "Fogline Architecture, Inc.",
+  name: "Ostrander Akagi Architects",
+  shortName: "Ostrander Akagi",
+  legalName: "Ostrander Akagi Architects, Inc.",
   tagline: "Architects for Marin County and San Francisco",
   description:
-    "Fogline is a residential architecture studio in Sausalito designing houses across Marin County and San Francisco — shaped by fog, oak, and bay light, and built to last a century.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fogline.example").replace(/\/$/, ""),
+    "Ostrander Akagi is a residential architecture studio in Sausalito designing houses across Marin County and San Francisco — shaped by fog, oak, and bay light, and built to last a century.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ostranderakagi.example").replace(/\/$/, ""),
   founded: 2009,
   phone: { display: "(415) 555-0142", href: "tel:+14155550142" },
-  email: "studio@fogline.example",
+  email: "studio@ostranderakagi.example",
   address: {
     street: "Caledonia Street",
     locality: "Sausalito",

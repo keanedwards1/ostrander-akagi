@@ -49,7 +49,7 @@ function Plate({ step, active }: { step: Step; active: boolean }) {
     >
       {step.image === "sketch" ? (
         <div className="flex h-full items-center bg-paper p-6 lg:p-10">
-          <SectionSketch className="w-full text-ink" title="Early hand sketch of a hillside section." />
+          <SectionSketch className="w-full text-ink" title="Hand-drafted building section through a hillside house." />
         </div>
       ) : (
         <Photo k={step.image} sizes="(min-width: 768px) 46vw, 100vw" />
@@ -122,7 +122,7 @@ export function Process() {
                 <div className="plate relative mb-6 aspect-[4/3] md:hidden">
                   {s.image === "sketch" ? (
                     <div className="flex h-full items-center bg-paper p-4">
-                      <SectionSketch className="w-full text-ink" title="Early hand sketch of a hillside section." />
+                      <SectionSketch className="w-full text-ink" title="Hand-drafted building section through a hillside house." />
                     </div>
                   ) : (
                     <Photo k={s.image} sizes="100vw" />

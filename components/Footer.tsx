@@ -21,7 +21,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="col-span-2 md:col-span-2 md:col-start-6">
+          <div className="col-span-4 min-[440px]:col-span-2 md:col-span-2 md:col-start-6">
             <h2 className="label text-fog-muted">Index</h2>
             <ul className="mt-4 space-y-2.5">
               {[...nav, { label: "Contact", href: "/contact" }].map((item) => (
@@ -34,7 +34,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="col-span-2 md:col-span-2">
+          <div className="col-span-4 min-[440px]:col-span-2 md:col-span-2">
             <h2 className="label text-fog-muted">Studio</h2>
             <address className="mt-4 not-italic leading-relaxed">
               {site.address.street}
@@ -51,7 +51,7 @@ export function Footer() {
               </li>
               <li>
                 <a href={`mailto:${site.email}`} className="link-draw [overflow-wrap:anywhere]">
-                  {site.email}
+                  {site.email.replace("@", "@\u200B")}
                 </a>
               </li>
             </ul>

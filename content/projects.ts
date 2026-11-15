@@ -1,7 +1,7 @@
 import type { PhotoKey } from "./photos";
 
 /**
- * Invented projects for the invented Fogline studio. Copy is placeholder,
+ * Invented projects for the invented Ostrander Akagi studio. Copy is placeholder,
  * written to show the voice and structure of real case studies.
  */
 export type Project = {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
       "We split the programme into two volumes — living and sleeping — and set them at a slight angle to each other. The gap between them makes a sheltered court on the lee side, and each room gets a long view in one direction rather than glass on every side.",
       "Cladding is unfinished western red cedar that will weather to the silver of the old ranch buildings below. Roofs are standing-seam steel, Class A, and the landscape returns to native bunchgrass within a few metres of the walls.",
     ],
-    team: "Fogline Architecture with structural engineering by a Marin-based consultant",
+    team: "Ostrander Akagi Architects with structural engineering by a Marin-based consultant",
     builder: "General contractor to be confirmed",
   },
   {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
       "The house is placed at its edge. A tall gable volume holds the living space; its south wall is almost entirely sliding glass, opening to a deck that catches sun from late morning onward.",
       "Inside, limewashed fir battens soften the light and absorb sound. A clerestory along the ridge pulls daylight down into the back of the plan, where the trees would otherwise keep it dark.",
     ],
-    team: "Fogline Architecture",
+    team: "Ostrander Akagi Architects",
     builder: "General contractor to be confirmed",
   },
   {
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "We turned the plan inside out. A new garden wing replaces a failing addition, its exposed concrete ceiling running the full length of the room to a frameless window at the far end.",
       "The kitchen became the hinge between old and new, with a picture window cut deliberately low so you see the garden while you work.",
     ],
-    team: "Fogline Architecture",
+    team: "Ostrander Akagi Architects",
     builder: "General contractor to be confirmed",
   },
   {
@@ -119,7 +119,7 @@ export const projects: Project[] = [
       "A curved screen of vertical cedar fins runs the length of the lot. It hides the entry and the stair, softens the turn of the lane, and casts moving shadows into the hall through the day.",
       "Behind it the house is glass and board-formed concrete, raised above projected high-water levels on a concrete plinth that doubles as the garden wall.",
     ],
-    team: "Fogline Architecture",
+    team: "Ostrander Akagi Architects",
     builder: "General contractor to be confirmed",
   },
   {
@@ -143,7 +143,7 @@ export const projects: Project[] = [
       "We kept the frame, rebuilt the foundation, and added insulation, a heat pump and new windows within the original openings. Fire-hardening — ember-resistant vents, a Class A roof, and a cleared five-foot zone — was built into the work, not bolted on.",
       "The new deck steps down the hillside in short flights, each landing a place to sit, so the slope becomes part of the house rather than an obstacle to it.",
     ],
-    team: "Fogline Architecture",
+    team: "Ostrander Akagi Architects",
     builder: "General contractor to be confirmed",
   },
 ];

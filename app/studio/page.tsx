@@ -8,7 +8,7 @@ import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Studio",
   description:
-    "Fogline is a small residential architecture studio in Sausalito, California. Meet the team and the principles behind our houses in Marin County.",
+    "Ostrander Akagi is a small residential architecture studio in Sausalito, California. Meet the team and the principles behind our houses in Marin County.",
   path: "/studio",
   image: "/images/studio-interior.jpg",
 });
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 /** Placeholder team for the invented studio. */
 const people = [
   { name: "Maren Ostrander", role: "Founding principal, Architect" },
-  { name: "Theo Akagi", role: "Principal, Architect" },
+  { name: "Theo Akagi", role: "Founding principal, Architect" },
   { name: "Lucía Ferreira", role: "Associate, Project architect" },
   { name: "Dev Raman", role: "Project architect" },
   { name: "Ines Calder", role: "Interiors lead" },

@@ -22,7 +22,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Architects in Marin County & San Francisco`,
+    default: `${site.name} — Residential Architecture in Marin County & San Francisco`,
     template: `%s — ${site.name}`,
   },
   description: site.description,

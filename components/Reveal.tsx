@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+
+type Phase = "idle" | "armed" | "on";
 
 /**
- * Adds `is-visible` (or `is-drawn` for pen drawings) once the element scrolls
- * into view. Content is visible by default without JS and under reduced motion.
+ * Scroll-triggered entrance. The phase lives in React state (not a manually
+ * toggled class), so parent re-renders can never strand content hidden.
+ *
+ * - mode "reveal": fades and lifts in (CSS hides `.reveal` until `.is-visible`;
+ *   `.no-js` keeps it visible without scripts).
+ * - mode "draw": pen lines draw themselves. Hidden ONLY while `.is-armed`, so
+ *   the drawing is fully visible on the server, without JS, and if anything fails.
  */
 export function Reveal({
   as: Tag = "div",
@@ -23,34 +30,45 @@ export function Reveal({
   threshold?: number;
 } & Record<string, unknown>) {
   const ref = useRef<HTMLElement>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const on = mode === "draw" ? "is-drawn" : "is-visible";
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.classList.add(on);
-      return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!("IntersectionObserver" in window) || reduced) {
+      const id = requestAnimationFrame(() => setPhase("on"));
+      return () => cancelAnimationFrame(id);
     }
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            el.classList.add(on);
-            io.disconnect();
-          }
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          // Below-fold drawings were armed (hidden) a frame ago, so this
+          // transitions; drawings already on screen simply stay visible.
+          setPhase("on");
         }
       },
       { threshold, rootMargin: "0px 0px -8% 0px" },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    // Arm (hide) draw-mode content only once we know it's below the fold.
+    const armId = requestAnimationFrame(() => {
+      const r = el.getBoundingClientRect();
+      if (mode === "draw" && r.top > window.innerHeight) setPhase("armed");
+      io.observe(el);
+    });
+    return () => {
+      cancelAnimationFrame(armId);
+      io.disconnect();
+    };
   }, [mode, threshold]);
 
   const base = mode === "draw" ? "pen-draw" : "reveal";
+  const state = phase === "on" ? (mode === "draw" ? "is-drawn" : "is-visible") : phase === "armed" ? "is-armed" : "";
   return (
     <Tag
       ref={ref}
-      className={`${base} ${className}`}
+      className={`${base} ${state} ${className}`}
       style={delay ? ({ ["--reveal-delay" as string]: `${delay}ms` } as React.CSSProperties) : undefined}
       {...rest}
     >

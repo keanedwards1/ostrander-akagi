@@ -14,12 +14,12 @@ import sharp from "sharp";
 import { photos } from "../content/photos.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const rawDir = path.resolve(process.argv[2] ?? path.join(os.tmpdir(), "fogline-raw"));
+const rawDir = path.resolve(process.argv[2] ?? path.join(os.tmpdir(), "oa-raw"));
 const outDir = path.join(root, "public/images");
 fs.mkdirSync(rawDir, { recursive: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-const UA = { "User-Agent": "fogline-site-build/1.0 (static site image fetcher)" };
+const UA = { "User-Agent": "oa-site-build/1.0 (static site image fetcher)" };
 
 async function resolveUrl(download: string): Promise<string> {
   // Wikimedia throttles original files; request a standard cached thumbnail size instead.

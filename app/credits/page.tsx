@@ -15,7 +15,7 @@ export default function CreditsPage() {
       <p>
         Photographs come from Unsplash (Unsplash License) and Wikimedia Commons (Creative Commons licences as noted). All
         images are resized and colour-graded for this site; adapted Creative Commons BY-SA images are shared under the
-        same licence. The buildings shown illustrate this concept site and are not the work of Fogline Architecture.
+        same licence. The buildings shown illustrate this concept site and are not the work of Ostrander Akagi Architects.
       </p>
       <ul className="not-prose mt-10 border-t border-rule-strong">
         {photos.map((p) => (

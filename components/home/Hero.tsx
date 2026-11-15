@@ -28,7 +28,7 @@ export function Hero() {
       <div className="shell flex min-h-[max(640px,100svh)] flex-col justify-end pt-[calc(var(--header-h)+3rem)] md:max-h-[1180px] md:min-h-[min(100svh,1180px)]">
         <div className="grid-12 items-end gap-y-8 pb-10 md:pb-14">
           <h1 id="hero-title" className="col-span-4 md:col-span-12 lg:col-span-9">
-            <span className="label block text-vellum/85">Fogline · Architects in Marin County</span>
+            <span className="label block text-vellum/85">Ostrander Akagi · Architects in Marin County</span>
             <span className="display mt-5 block text-display">
               Houses for fog,
               <br className="hidden sm:block" /> oak and bay light.

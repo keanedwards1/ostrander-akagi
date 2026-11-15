@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { mark, wordmark } from "@/components/brand/drawings";
+import { lettering, mark } from "@/components/brand/drawings";
 import { site } from "@/content/site";
 
 export const alt = `${site.name} — ${site.tagline}`;
@@ -14,7 +14,6 @@ export default async function OgImage() {
   // Photo plate above, basalt title block below — the site's own drawing-sheet idiom.
   const PLATE_H = 430;
   const bg = await sharp(src).resize(1200, PLATE_H, { fit: "cover", position: "attention" }).jpeg({ quality: 82 }).toBuffer();
-  const [, , ww, wh] = wordmark.viewBox.split(" ").map(Number);
   const vellum = "#f5f4ef";
   const muted = "#a8a69e";
 
@@ -29,11 +28,18 @@ export default async function OgImage() {
                 <path key={i} d={d} fill="none" stroke={vellum} strokeWidth={i === 0 ? 1.4 : 1.9} strokeLinecap="round" />
               ))}
             </svg>
-            <svg width={(ww * 46) / wh} height={46} viewBox={wordmark.viewBox}>
-              {wordmark.paths.map((d, i) => (
-                <path key={i} d={d} fill="none" stroke={vellum} strokeWidth={1.25} strokeLinecap="round" />
-              ))}
-            </svg>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {lettering.map((line, li) => {
+                const [, , w, h] = line.viewBox.split(" ").map(Number);
+                return (
+                  <svg key={li} width={(w * 36) / h} height={36} viewBox={line.viewBox}>
+                    {line.paths.map((d, i) => (
+                      <path key={i} d={d} fill="none" stroke={vellum} strokeWidth={1.25} strokeLinecap="round" />
+                    ))}
+                  </svg>
+                );
+              })}
+            </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", color: muted, fontSize: 20, letterSpacing: 2.5, textTransform: "uppercase" }}>
             <span>Architects in Marin County</span>

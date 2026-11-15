@@ -322,27 +322,25 @@ dd {
 }
 
 /* ── Hand-drawn lines draw themselves ──────────────────────────────────── */
-/* Visible by default. Lines are hidden only while `.is-armed` (set by
-   <Reveal mode="draw"> for drawings below the fold), then draw on `.is-drawn`.
-   Dash pattern 1-on/3-off from offset 2 keeps every dash — and its round cap —
-   off the path while hidden, so nothing shows before it draws. */
-.pen-draw.is-armed path[pathLength],
-.pen-draw.is-drawn path[pathLength] {
+/* Hidden from first paint until <Reveal mode="draw"> marks the drawing
+   `.is-drawn`; the motion itself is played with the Web Animations API (CSS
+   transitions on stroke-dashoffset can stall in Chrome). `.no-js` and reduced
+   motion simply show the finished drawing. Dash pattern 1-on/3-off from offset
+   2 keeps every dash (and its round cap) off the path while hidden. */
+.pen-draw path[pathLength] {
   stroke-dasharray: 1 3;
-}
-.pen-draw.is-armed path[pathLength] {
   stroke-dashoffset: 2;
 }
-.pen-draw.is-drawn path[pathLength] {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset var(--pen-dur, 1400ms) var(--ease-drafting) var(--pen-delay, 0ms);
-}
-.pen-draw.is-armed .pen-fade {
+.pen-draw .pen-fade {
   opacity: 0;
 }
-.pen-draw.is-drawn .pen-fade {
+.pen-draw.is-drawn path[pathLength],
+.no-js .pen-draw path[pathLength] {
+  stroke-dashoffset: 0;
+}
+.pen-draw.is-drawn .pen-fade,
+.no-js .pen-draw .pen-fade {
   opacity: 1;
-  transition: opacity 700ms ease var(--pen-delay, 0ms);
 }
 
 /* ── Reveal on scroll ──────────────────────────────────────────────────── */

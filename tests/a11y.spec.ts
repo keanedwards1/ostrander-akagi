@@ -14,6 +14,7 @@ const routes = [
   "/privacy",
   "/accessibility",
   "/credits",
+  "/drawings",
   "/does-not-exist",
 ];
 
@@ -52,7 +53,7 @@ test("skip link moves focus to main content", async ({ page }) => {
 
 test("content reflows at 320px without horizontal scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const route of ["/", "/work", "/contact", "/work/ribbon-house", "/journal/board-formed-concrete"]) {
+  for (const route of ["/", "/work", "/contact", "/drawings", "/work/ribbon-house", "/journal/board-formed-concrete"]) {
     await page.goto(route);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, route).toBeLessThanOrEqual(0);

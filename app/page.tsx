@@ -1,3 +1,4 @@
+import { SheetDrawing } from "@/components/brand/SheetDrawing";
 import { ClosingCta } from "@/components/ClosingCta";
 import { ClientVoice } from "@/components/home/ClientVoice";
 import { Hero } from "@/components/home/Hero";
@@ -18,7 +19,15 @@ export default function Home() {
       <Statement />
       <SelectedWork />
       <SixMarins />
-      <Process />
+      <Process
+        sketch={
+          <SheetDrawing
+            id="A-901"
+            className="w-full text-ink"
+            title="Hand-drawn two-point perspective of the Hillside House from the southwest, with construction lines to the vanishing points."
+          />
+        }
+      />
       <Materials />
       <ClientVoice />
       <JournalTeaser />

@@ -24,7 +24,7 @@ export function Footer() {
           <div className="col-span-4 min-[440px]:col-span-2 md:col-span-2 md:col-start-6">
             <h2 className="label text-fog-muted">Index</h2>
             <ul className="mt-4 space-y-2.5">
-              {[...nav, { label: "Contact", href: "/contact" }].map((item) => (
+              {[...nav, { label: "Drawings", href: "/drawings" }, { label: "Contact", href: "/contact" }].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="link-draw">
                     {item.label}

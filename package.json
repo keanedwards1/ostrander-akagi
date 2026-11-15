@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "images": "node scripts/fetch-images.ts",
-    "test": "playwright test"
+    "test": "playwright test",
+    "drawings": "node scripts/draw-logo.ts && node scripts/draw-set.ts"
   },
   "dependencies": {
     "next": "16.4.6",

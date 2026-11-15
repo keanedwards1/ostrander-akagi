@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SectionSketch } from "@/components/brand/SectionSketch";
+import type { ReactNode } from "react";
 import { Photo } from "@/components/Photo";
 import { SectionHead } from "@/components/ui";
 import type { PhotoKey } from "@/content/photos";
@@ -41,16 +41,14 @@ const steps: Step[] = [
   },
 ];
 
-function Plate({ step, active }: { step: Step; active: boolean }) {
+function Plate({ step, active, sketch }: { step: Step; active: boolean; sketch: ReactNode }) {
   return (
     <div
       aria-hidden={!active}
       className={`absolute inset-0 transition-opacity duration-700 ease-[var(--ease-drafting)] ${active ? "opacity-100" : "opacity-0"}`}
     >
       {step.image === "sketch" ? (
-        <div className="flex h-full items-center bg-paper p-6 lg:p-10">
-          <SectionSketch className="w-full text-ink" title="Hand-drafted building section through a hillside house." />
-        </div>
+        <div className="flex h-full items-center bg-paper p-4 lg:p-6">{sketch}</div>
       ) : (
         <Photo k={step.image} sizes="(min-width: 768px) 46vw, 100vw" />
       )}
@@ -62,7 +60,7 @@ function Plate({ step, active }: { step: Step; active: boolean }) {
  * Five phases. On larger screens a sticky plate on the left changes as each
  * phase scrolls past; on phones every phase carries its own image.
  */
-export function Process() {
+export function Process({ sketch }: { sketch: ReactNode }) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
 
@@ -98,7 +96,7 @@ export function Process() {
             <div className="sticky top-[calc(var(--header-h)+2rem)]">
               <div className="plate relative aspect-[4/5] max-h-[calc(100svh-var(--header-h)-6rem)] w-full">
                 {steps.map((s, i) => (
-                  <Plate key={s.title} step={s} active={i === active} />
+                  <Plate key={s.title} step={s} active={i === active} sketch={sketch} />
                 ))}
               </div>
               <p className="label mt-3 flex justify-between text-graphite tabular" aria-hidden="true">
@@ -121,9 +119,7 @@ export function Process() {
               >
                 <div className="plate relative mb-6 aspect-[4/3] md:hidden">
                   {s.image === "sketch" ? (
-                    <div className="flex h-full items-center bg-paper p-4">
-                      <SectionSketch className="w-full text-ink" title="Hand-drafted building section through a hillside house." />
-                    </div>
+                    <div className="flex h-full items-center bg-paper p-3">{sketch}</div>
                   ) : (
                     <Photo k={s.image} sizes="100vw" />
                   )}

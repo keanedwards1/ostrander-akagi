@@ -39,6 +39,7 @@ test("robots, sitemap and manifest are served", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/work/pasture-house");
   expect(sitemap).toContain("/journal/board-formed-concrete");
+  expect(sitemap).toContain("/drawings");
   expect((await request.get("/manifest.webmanifest")).ok()).toBe(true);
   expect((await request.get("/opengraph-image")).headers()["content-type"]).toContain("image/png");
 });

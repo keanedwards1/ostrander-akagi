@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SectionSketch } from "@/components/brand/SectionSketch";
+import { SheetDrawing } from "@/components/brand/SheetDrawing";
 import { Reveal } from "@/components/Reveal";
 import { Arrow, SectionHead } from "@/components/ui";
 import { site } from "@/content/site";
@@ -57,20 +57,24 @@ export function Statement() {
         <figure className="mt-16 md:mt-24">
           <div
             role="region"
-            aria-label="Section A-A drawing (scrolls sideways on small screens)"
+            aria-label="Building section drawing (scrolls sideways on small screens)"
             tabIndex={0}
             className="relative -mx-[var(--gutter)] overflow-x-auto border-y border-rule-strong bg-paper sm:mx-0 sm:border"
           >
             <div className="min-w-[680px] p-4 sm:p-8 lg:p-12">
-              <SectionSketch
+              <SheetDrawing
+                id="A-301"
                 className="text-ink"
-                title="Section A-A through a two-level hillside house in Mill Valley: the upper living level sits on the uphill slope, the bedroom level steps down behind a board-formed concrete retaining wall, and a deep roof overhang shades the 76° summer sun while letting the 28° winter sun reach deep into the living room."
+                title="Building section through a two-level hillside house in Mill Valley, looking east. The upper living level sits on a slab on grade; the bedroom level steps down behind a board-formed concrete retaining wall. Levels at 0′-0″, +11′-0″ and +25′-0″ top of roof; grids A to D span 40′-0″."
               />
             </div>
           </div>
           <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1">
-            <span className="label text-graphite">Sheet A-301 · Drafted by hand</span>
-            <span className="label text-graphite">The overhang shades the summer sun and admits the winter sun</span>
+            <span className="label text-graphite">Sheet A-301 · Hillside House, Mill Valley</span>
+            <Link href="/drawings" className="link-arrow text-small">
+              See the full drawing set
+              <Arrow className="size-3.5" />
+            </Link>
           </figcaption>
         </figure>
       </div>

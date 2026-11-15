@@ -27,6 +27,7 @@ Run `npx playwright install chromium` once before the first test run.
 | `/studio` | Principles, people, careers |
 | `/approach` | Phases, services, FAQ (with FAQPage schema) |
 | `/journal`, `/journal/[slug]` | 3 articles written for local search intent |
+| `/drawings` | Drawing set for the Hillside House: site plan, two floor plans, elevations, section, details, perspective |
 | `/contact` | **The single CTA destination:** "Begin a project" brief form |
 | `/privacy`, `/accessibility`, `/credits` | Legal, accessibility statement, photo credits |
 | `not-found` | Designed 404 (real 404 status via `proxy.ts`) |
@@ -38,7 +39,8 @@ Run `npx playwright install chromium` once before the first test run.
 - `content/projects.ts`, `content/journal.ts`: all project and article copy.
 - `content/photos.ts`: the single photo manifest (source, author, licence, alt text, focal point). It drives `/credits`, and tests fail if anything is missing.
 - `scripts/fetch-images.ts`: downloads every photo, applies the shared colour grade (muted, matte, slightly cool) and writes `public/images/*` and `content/photo-meta.json` (sizes and blur placeholders). Run `npm run images`.
-- `scripts/draw-logo.ts`: the seeded pen engine that draws the logo mark, the "OSTRANDER AKAGI" architect's lettering and the hillside section sketch. It writes `components/brand/drawings.ts`, the favicon, the apple icon and `public/brand/*`.
+- `scripts/draw-set.ts` + `scripts/sheet-kit.ts`: the Hillside House drawing set (7 sheets) generated from one model of the house, drafted to US construction-document conventions. Writes `public/sheets/*.json` (fetched lazily by `<SheetDrawing/>`), `public/sheets/*.svg` (no-JS fallback) and `components/brand/sheet-index.ts`. Run `npm run drawings` after editing.
+- `scripts/draw-logo.ts`: the seeded pen engine that draws the logo mark, and the "OSTRANDER AKAGI" architect's lettering. It writes `components/brand/drawings.ts`, the favicon, the apple icon and `public/brand/*`.
 - `app/globals.css`: design tokens (plan-set palette, fluid type scale, grid) and component classes.
 
 ## Design system

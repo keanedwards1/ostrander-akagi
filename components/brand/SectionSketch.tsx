@@ -12,8 +12,8 @@ const SPREAD = 1600; // ms across which the elements start, in drawing order
 
 /**
  * Hand-drafted building section. The whole drawing comes together in one
- * sequence: every element (lines, fills, dashed lines) starts at its place in
- * the drawing order, and the annotation stays on the sheet throughout.
+ * sequence from a blank sheet: lines, fills, dashed lines and every label start
+ * at their place in the drawing order.
  * Fully visible without JS, under reduced motion, or if anything fails.
  */
 export function SectionSketch({ className = "", title }: { className?: string; title: string }) {
@@ -65,7 +65,17 @@ export function SectionSketch({ className = "", title }: { className?: string; t
         </g>
         <g fill="currentColor" aria-hidden="true" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.06em" }}>
           {section.labels.map((t, k) => (
-            <text key={k} x={t.x} y={t.y} textAnchor={t.anchor} fontSize={t.size} fontWeight={t.weight}>
+            <text
+              key={k}
+              x={t.x}
+              y={t.y}
+              textAnchor={t.anchor}
+              fontSize={t.size}
+              fontWeight={t.weight}
+              className="pen-fade"
+              // each note appears with the part of the drawing it was written beside
+              style={{ ["--pen-delay" as string]: `${Math.round((t.at / n) * SPREAD)}ms` } as React.CSSProperties}
+            >
               {t.text}
             </text>
           ))}

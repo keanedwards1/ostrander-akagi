@@ -282,7 +282,7 @@ function drawWord(word: string, seed: number, tracking = 5.2) {
  */
 type Kind = "cut" | "beyond" | "light" | "hatch" | "grid" | "dash" | "fog" | "glass" | "poche";
 type Line = { d: string; kind: Kind };
-type Label = { x: number; y: number; text: string; anchor: "start" | "middle" | "end"; size?: number; weight?: number };
+type Label = { x: number; y: number; text: string; anchor: "start" | "middle" | "end"; size?: number; weight?: number; at: number };
 
 function drawSection() {
   strokeSeed = 900;
@@ -290,7 +290,7 @@ function drawSection() {
   const labels: Label[] = [];
   const L = (d: string, kind: Kind) => lines.push({ d, kind });
   const T = (x: number, y: number, text: string, anchor: Label["anchor"] = "start", size = 7, weight = 500) =>
-    labels.push({ x, y, text, anchor, size, weight });
+    labels.push({ x, y, text, anchor, size, weight, at: lines.length }); // `at`: position in the drawing order
   // straightedge line: nearly true, crossing slightly at the ends like hand drafting
   const rule = (a: Pt, b: Pt, kind: Kind, over = 2.2) => L(pen([a, b], { wobble: 0.12, overshoot: over, step: 3 }), kind);
   const poly = (pts: Pt[]) =>

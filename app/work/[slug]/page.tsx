@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 <Photo k={k} sizes={i === 0 ? "100vw" : "(min-width: 768px) 58vw, 100vw"} />
               </div>
               <figcaption className="label mt-3 text-graphite">
-                Plate {String(i + 2).padStart(2, "0")} — {photo(k).alt.split(/[.,]/)[0]}
+                Plate {String(i + 2).padStart(2, "0")}: {photo(k).alt.split(/[.,]/)[0]}
               </figcaption>
             </figure>
           ))}

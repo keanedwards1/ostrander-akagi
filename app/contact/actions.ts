@@ -73,7 +73,7 @@ export async function submitBrief(_prev: BriefState, formData: FormData): Promis
         from: process.env.CONTACT_FROM_EMAIL ?? `Ostrander Akagi website <onboarding@resend.dev>`,
         to: [to],
         reply_to: b.email,
-        subject: `Project brief — ${b.type}, ${b.location}`,
+        subject: `Project brief: ${b.type}, ${b.location}`,
         text,
       }),
     });
@@ -81,7 +81,7 @@ export async function submitBrief(_prev: BriefState, formData: FormData): Promis
       console.error("Resend error", res.status, await res.text());
       return {
         status: "error",
-        errors: { message: `Sorry — the brief didn’t send. Please email ${site.email} or call ${site.phone.display}.` },
+        errors: { message: `Sorry, the brief didn’t send. Please email ${site.email} or call ${site.phone.display}.` },
         values: raw,
       };
     }

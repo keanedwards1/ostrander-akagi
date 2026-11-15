@@ -46,14 +46,14 @@ export function SelectedWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="pb-[var(--section-y)]">
       <div className="shell">
-        <SectionHead sheet="A-200" title="Selected work" meta={`${String(projects.length).padStart(2, "0")} projects · 2022–2025`} />
+        <SectionHead sheet="A-200" title="Selected work" meta={`${String(projects.length).padStart(2, "0")} projects · 2022-2025`} />
         <div className="grid-12 mt-12 items-end gap-y-6 md:mt-20">
           <h2 id="work-title" className="heading col-span-4 text-h2 md:col-span-7">
-            Five houses, five microclimates.
+            Five houses, from the coast to the bay.
           </h2>
           <p className="col-span-4 max-w-[44ch] text-graphite md:col-span-4 md:col-start-9">
-            New houses, renovations and interiors from the coast to the bay. Each is a response to one site and one
-            family.
+            New houses and renovations in Nicasio, Mill Valley, Sausalito, Belvedere and Lagunitas, each designed for
+            one site and one family.
           </p>
         </div>
 

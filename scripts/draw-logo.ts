@@ -497,7 +497,7 @@ function drawSection() {
   L("M4.5 414H23.5", "light");
   T(14, 411.5, "1", "middle", 6.5, 600);
   T(14, 420.5, "A-301", "middle", 3.9);
-  T(30, 412, "SECTION A–A", "start", 9, 600);
+  T(30, 412, "SECTION A-A", "start", 9, 600);
   L("M30 416H310", "cut");
   T(30, 425, "HILLSIDE HOUSE, MILL VALLEY", "start", 6);
   T(310, 425, "SCALE 1/8″ = 1′-0″", "end", 6);

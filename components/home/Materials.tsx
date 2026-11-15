@@ -53,8 +53,8 @@ export function Materials() {
             Materials that get better in the weather.
           </h2>
           <p className="col-span-4 max-w-[44ch] text-graphite md:col-span-4 md:col-start-9">
-            A short list, used again and again. Each one is chosen to age well in salt air, fog and summer heat, and to
-            need very little from you.
+            We use a short list on most houses. Each material ages well in salt air, fog and summer heat, and needs little
+            upkeep.
           </p>
         </div>
 

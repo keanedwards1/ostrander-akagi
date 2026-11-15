@@ -122,7 +122,7 @@ export function Header() {
         <Link
           href="/"
           className="-ml-1 flex items-center rounded-sm p-1"
-          aria-label={`${site.name} — home`}
+          aria-label={`${site.name}, home`}
           aria-current={pathname === "/" ? "page" : undefined}
         >
           <Logo className="h-9 w-auto md:h-10" />

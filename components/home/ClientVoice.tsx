@@ -22,7 +22,7 @@ export function ClientVoice() {
               <blockquote>
                 <p className="display text-h2 leading-[1.08] tracking-[-0.035em]">
                   “They spent a morning on our hillside in the fog before they showed us a single drawing. Four years in,
-                  the house still surprises us — the winter light most of all.”
+                  the house still surprises us, especially the winter light.”
                 </p>
               </blockquote>
             </Reveal>

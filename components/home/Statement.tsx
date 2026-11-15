@@ -20,7 +20,7 @@ export function Statement() {
           <div className="col-span-4 md:col-span-6 lg:col-span-5">
             <Reveal>
               <h2 id="studio-title" className="heading text-h2">
-                Every site in Marin has its own weather. We design for it.
+                Every site in Marin has its own weather, and we design for it.
               </h2>
             </Reveal>
           </div>
@@ -28,11 +28,11 @@ export function Statement() {
             <Reveal delay={120} className="max-w-[56ch] space-y-5 text-graphite">
               <p>
                 A ridge in full sun can sit a quarter mile from a valley in fog. Before we draw anything, we walk the land
-                at different hours and in different seasons — tracking light, wind, water and the views that matter.
+                at different hours and in different seasons, tracking light, wind, water and the views.
               </p>
               <p>
-                What follows is a house that belongs to that one place: sited carefully, built from materials that weather
-                well, and detailed to stay good for a hundred years.
+                The house we design is sited around what we find there. We build it from materials that weather well and
+                detail it to last a hundred years.
               </p>
             </Reveal>
 
@@ -56,14 +56,14 @@ export function Statement() {
         <figure className="mt-16 md:mt-24">
           <div
             role="region"
-            aria-label="Section A–A drawing (scrolls sideways on small screens)"
+            aria-label="Section A-A drawing (scrolls sideways on small screens)"
             tabIndex={0}
             className="relative -mx-[var(--gutter)] overflow-x-auto border-y border-rule-strong bg-paper sm:mx-0 sm:border"
           >
             <div className="min-w-[680px] p-4 sm:p-8 lg:p-12">
               <SectionSketch
                 className="text-ink"
-                title="Section A–A through a two-level hillside house in Mill Valley: the upper living level sits on the uphill slope, the bedroom level steps down behind a board-formed concrete retaining wall, and a deep roof overhang shades the 76° summer sun while letting the 28° winter sun reach deep into the living room."
+                title="Section A-A through a two-level hillside house in Mill Valley: the upper living level sits on the uphill slope, the bedroom level steps down behind a board-formed concrete retaining wall, and a deep roof overhang shades the 76° summer sun while letting the 28° winter sun reach deep into the living room."
               />
             </div>
           </div>

@@ -11,32 +11,32 @@ type Step = { title: string; time: string; body: string; image: PhotoKey | "sket
 const steps: Step[] = [
   {
     title: "Walk the site",
-    time: "Weeks 1–3",
+    time: "Weeks 1-3",
     body: "We walk the land at different hours and in different weather, map sun, wind and views, and meet the planning department before we draw a line.",
     image: "mist-hills",
   },
   {
     title: "Sketch",
-    time: "Weeks 4–10",
-    body: "Hand sketches and rough models, tested against the budget early. You see three distinct directions, not one, and we choose together.",
+    time: "Weeks 4-10",
+    body: "Hand sketches and rough models, tested against the budget early. You see three distinct directions, and we choose one together.",
     image: "sketch",
   },
   {
     title: "Drawings & permits",
-    time: "Months 3–9",
-    body: "Design development, engineering and the permit set — including coastal and design review where they apply. We handle every submission.",
+    time: "Months 3-9",
+    body: "Design development, engineering and the permit set, including coastal and design review where they apply. We handle every submission.",
     image: "roof-detail",
   },
   {
     title: "Build",
-    time: "Months 10–24",
-    body: "We stay on through construction: weekly site visits, every shop drawing reviewed, and a builder chosen with you, not for you.",
+    time: "Months 10-24",
+    body: "We stay on through construction with weekly site visits, and we review every shop drawing. You choose the builder with our help.",
     image: "framing",
   },
   {
     title: "Live in it",
     time: "Year one, and after",
-    body: "A walkthrough a year after move-in, and a maintenance guide written for your house — which finishes to oil, which to leave alone.",
+    body: "We walk through the house a year after you move in, and leave a maintenance guide written for it: which finishes to oil and which to leave alone.",
     image: "garden-living",
   },
 ];

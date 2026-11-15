@@ -8,7 +8,7 @@ import type { PhotoKey } from "@/content/photos";
 export function ClosingCta({
   image = "marin-headlands",
   heading = "Tell us about your site.",
-  body = "Most projects begin with a walk. Share a few details and we’ll arrange a visit — usually within two weeks.",
+  body = "Most projects begin with a walk. Share a few details and we’ll arrange a visit, usually within two weeks.",
 }: {
   image?: PhotoKey;
   heading?: string;

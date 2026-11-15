@@ -6,8 +6,8 @@ import { site } from "@/content/site";
 import { submitBrief, type BriefState } from "./actions";
 
 const TYPES = ["New house", "Renovation", "Addition or ADU", "Not sure yet"] as const;
-const BUDGETS = ["", "Under $1.5M", "$1.5M – $3M", "$3M – $6M", "Over $6M", "Not sure yet"];
-const TIMINGS = ["", "Within 6 months", "6–12 months", "1–2 years", "Just exploring"];
+const BUDGETS = ["", "Under $1.5M", "$1.5M to $3M", "$3M to $6M", "Over $6M", "Not sure yet"];
+const TIMINGS = ["", "Within 6 months", "6 to 12 months", "1 to 2 years", "Just exploring"];
 const LABELS: Record<string, string> = {
   name: "Your name",
   email: "Email",

@@ -7,23 +7,23 @@ const climates: { name: string; towns: string; tags: string[]; response: string;
     name: "Coast",
     towns: "Stinson Beach · Bolinas · Muir Beach",
     tags: ["Fog", "Wind", "Salt air"],
-    response: "Low profiles, sheltered courts, stainless fixings, and glass set back from the weather.",
+    response: "Low roofs and sheltered courts. Glass is set back from the weather, and every fixing is stainless.",
     image: "marin-coast",
     place: "Stinson Beach",
   },
   {
     name: "Ridge",
     towns: "Mt. Tamalpais · Panoramic Hwy · Bolinas Ridge",
-    tags: ["Exposure", "Wildfire", "Views"],
-    response: "Ember-resistant vents, Class A roofs, and defensible space drawn into the landscape plan.",
+    tags: ["Wildfire", "Views"],
+    response: "Ember-resistant vents and Class A roofs. Defensible space is drawn into the landscape plan.",
     image: "marin-ridge",
     place: "Above Bolinas Lagoon",
   },
   {
     name: "Redwood canyon",
     towns: "Mill Valley · Lagunitas · Forest Knolls",
-    tags: ["Shade", "Damp", "Cool"],
-    response: "Clerestories to pull light down, raised floors, and timber that can live with the wet.",
+    tags: ["Shade", "Damp"],
+    response: "Clerestories pull light down past the trees. Floors are raised, and the timber is chosen to live with the wet.",
     image: "marin-redwood",
     place: "Muir Woods",
   },
@@ -31,7 +31,7 @@ const climates: { name: string; towns: string; tags: string[]; response: string;
     name: "Oak savanna",
     towns: "Ross · San Anselmo · Lucas Valley",
     tags: ["Heat", "Dry grass", "Old oaks"],
-    response: "Deep overhangs, cross-ventilation, and plans that work around protected trees.",
+    response: "Deep overhangs and cross-ventilation for hot afternoons. Plans work around protected oaks.",
     image: "marin-oak",
     place: "Bolinas Ridge",
   },
@@ -39,15 +39,15 @@ const climates: { name: string; towns: string; tags: string[]; response: string;
     name: "Bay edge",
     towns: "Sausalito · Tiburon · Belvedere · Corte Madera",
     tags: ["Mild", "Bright", "Rising water"],
-    response: "Floors set above future flood levels, piers instead of slabs, and gardens that can take a king tide.",
+    response: "Floors sit above projected flood levels on piers instead of slabs, and gardens are planted to take a king tide.",
     image: "marin-marsh",
     place: "Richardson Bay",
   },
   {
     name: "Pasture",
     towns: "Nicasio · Tomales · Point Reyes Station",
-    tags: ["Big sky", "Wind", "Ag zoning"],
-    response: "Buildings kept low to the land and gathered like a ranch, rather than one big house.",
+    tags: ["Wind", "Ag zoning"],
+    response: "Several low buildings gathered like a ranch, kept close to the ground.",
     image: "marin-pasture",
     place: "Nicasio Reservoir",
   },
@@ -67,8 +67,8 @@ export function SixMarins() {
             Six Marins.
           </h2>
           <p className="col-span-4 max-w-[48ch] text-graphite md:col-span-5 md:col-start-8">
-            Marin is small on a map and enormous on the ground. In twenty minutes you can cross six climates, and each one
-            asks something different of a house.
+            Marin is small on a map, but a twenty-minute drive can take you through six climates. Each one asks something
+            different of a house.
           </p>
         </div>
       </div>

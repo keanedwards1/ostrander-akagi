@@ -28,9 +28,9 @@ const people = [
 
 const values = [
   ["Site first", "We walk every site before we draw, and again in a different season before we finish."],
-  ["Few materials, well made", "A short palette, detailed carefully, chosen to age in Marin’s weather."],
-  ["Small on purpose", "Nine people, a handful of houses at a time, and a principal on every project."],
-  ["Built to stay", "Durable assemblies, repairable details and houses designed to outlast us."],
+  ["Few materials, well made", "We use a short list of materials and detail each one carefully, so it ages well in Marin’s weather."],
+  ["Small on purpose", "Nine people working on a handful of houses at a time. A principal leads every project."],
+  ["Built to stay", "We choose durable assemblies and details that can be repaired, so a house can outlast its first owners."],
 ];
 
 export default function StudioPage() {
@@ -40,8 +40,8 @@ export default function StudioPage() {
         sheet="A-100"
         eyebrow="Studio"
         meta={`Sausalito · Est. ${site.founded}`}
-        title="A small studio with a long view."
-        lede="We are nine architects and designers in Sausalito, working on a handful of houses at a time across Marin and San Francisco."
+        title="Nine people, a few houses at a time."
+        lede="We are architects and designers in Sausalito, working across Marin and San Francisco. One of the two founders leads every project."
         image="studio-interior"
       />
 
@@ -49,7 +49,7 @@ export default function StudioPage() {
         <div className="shell">
           <SectionHead sheet="A-110" title="Principles" />
           <h2 id="values-title" className="heading mt-12 max-w-[18ch] text-h2 md:mt-20">
-            What we believe a house in Marin should do.
+            How we work.
           </h2>
           <ol className="mt-14 grid gap-x-[var(--col-gap)] gap-y-10 border-t border-rule-strong pt-8 md:grid-cols-4">
             {values.map(([t, d], i) => (

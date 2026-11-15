@@ -7,7 +7,7 @@ import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Selected houses and renovations by Ostrander Akagi Architects across Marin County — Nicasio, Mill Valley, Sausalito, Belvedere and Lagunitas.",
+    "Selected houses and renovations by Ostrander Akagi Architects across Marin County: Nicasio, Mill Valley, Sausalito, Belvedere and Lagunitas.",
   path: "/work",
   image: "/images/gable-house.jpg",
 });

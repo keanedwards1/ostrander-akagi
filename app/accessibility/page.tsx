@@ -18,13 +18,13 @@ export default function AccessibilityPage() {
       <h2>What we’ve done</h2>
       <p>
         Text and controls meet AA contrast. Every page works with a keyboard alone, with a visible focus indicator and a
-        skip link. Images carry text descriptions. Motion is reduced when your device asks for it. Pages reflow at 320px
-        wide and at 200% zoom without losing content.
+        skip link. Images have text descriptions. Motion is reduced when your device asks for it, and pages reflow at
+        320px wide without losing content.
       </p>
       <h2>How we test</h2>
       <p>
-        Automated checks with axe on every page, manual keyboard and screen reader testing (VoiceOver and NVDA), and
-        review at small and large screen sizes.
+        Every page is checked automatically with axe, and the menu, forms and filters have keyboard tests. We also review
+        each page at phone, tablet and desktop sizes.
       </p>
       <h2>Tell us about a problem</h2>
       <p>

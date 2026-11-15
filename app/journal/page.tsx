@@ -20,7 +20,7 @@ export default function JournalPage() {
         eyebrow="Journal"
         meta={`${posts.length} articles`}
         title="Notes from the studio."
-        lede="Practical writing for people planning to build or renovate in Marin: permits, fire, water, materials and cost."
+        lede="Practical notes for people planning to build or renovate in Marin, starting with coastal permits, wildfire and concrete."
       />
       <section aria-label="Articles" className="py-[clamp(3rem,2rem+4vw,6rem)]">
         <ul className="shell grid gap-x-[var(--col-gap)] gap-y-16 border-t border-rule pt-12 md:grid-cols-3">

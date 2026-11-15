@@ -23,7 +23,7 @@ test("no unlisted images are shipped", () => {
 
 test("homepage has the essential SEO tags and valid JSON-LD", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/Ostrander Akagi Architects — Residential Architecture in Marin County/);
+  await expect(page).toHaveTitle(/Ostrander Akagi Architects \| Residential Architecture in Marin County/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Sausalito/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https?:\/\/[^/]+\/?$/);
   await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /\/images\/pasture-house\.jpg/);

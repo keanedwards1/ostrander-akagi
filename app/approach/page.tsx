@@ -12,12 +12,12 @@ export const metadata = pageMetadata({
 });
 
 const phases = [
-  ["Site study", "Weeks 1–3", "Survey review, zoning and coastal constraints, sun and wind studies, and a first meeting with planning staff."],
-  ["Schematic design", "Weeks 4–10", "Three distinct directions in sketches and models, tested against your budget, narrowed to one."],
-  ["Design development", "Months 3–5", "Plans, sections and materials resolved with structural, civil and landscape consultants."],
-  ["Permits", "Months 5–9", "Design review, coastal development permits where needed, and the building permit set."],
-  ["Construction documents", "Months 6–10", "Detailed drawings and specifications for bidding and building."],
-  ["Construction", "Months 10–24", "Builder selection with you, weekly site visits, shop drawing review and close-out."],
+  ["Site study", "Weeks 1-3", "Survey review, zoning and coastal constraints, sun and wind studies, and a first meeting with planning staff."],
+  ["Schematic design", "Weeks 4-10", "Three distinct directions in sketches and models, tested against your budget, narrowed to one."],
+  ["Design development", "Months 3-5", "Plans, sections and materials resolved with structural, civil and landscape consultants."],
+  ["Permits", "Months 5-9", "Design review, coastal development permits where needed, and the building permit set."],
+  ["Construction documents", "Months 6-10", "Detailed drawings and specifications for bidding and building."],
+  ["Construction", "Months 10-24", "Builder selection with you, weekly site visits, shop drawing review and close-out."],
 ];
 
 const services = [
@@ -41,7 +41,7 @@ const faqs = [
   ],
   [
     "Do you work outside Marin?",
-    "Yes — in San Francisco and occasionally Sonoma. Most of our work is within an hour of the studio so we can be on site every week.",
+    "Yes, in San Francisco and occasionally Sonoma. Most of our work is within an hour of the studio so we can be on site every week.",
   ],
   [
     "Can you help before we buy a property?",
@@ -56,7 +56,7 @@ export default function ApproachPage() {
         sheet="A-400"
         eyebrow="Approach"
         meta="Six phases · one team"
-        title="Clear steps, one team, no surprises."
+        title="Six phases, one team from start to finish."
         lede="We take a small number of projects at a time, so the people you meet on the first walk are the people who see your house built."
         image="framing"
       />

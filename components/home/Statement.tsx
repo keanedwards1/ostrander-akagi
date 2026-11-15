@@ -20,19 +20,20 @@ export function Statement() {
           <div className="col-span-4 md:col-span-6 lg:col-span-5">
             <Reveal>
               <h2 id="studio-title" className="heading text-h2">
-                Every site in Marin has its own weather, and we design for it.
+                Slope, soils and exposure set the design.
               </h2>
             </Reveal>
           </div>
           <div className="col-span-4 md:col-span-6 md:col-start-7 lg:col-span-6 lg:col-start-7">
             <Reveal delay={120} className="max-w-[56ch] space-y-5 text-graphite">
               <p>
-                A ridge in full sun can sit a quarter mile from a valley in fog. Before we draw anything, we walk the land
-                at different hours and in different seasons, tracking light, wind, water and the views.
+                Two lots a quarter mile apart in Marin can differ in wind load, fire hazard zone and flood elevation. Before
+                schematic design begins, we commission a topographic survey and a geotechnical report, map setbacks and
+                height limits, and record sun and wind conditions across the property.
               </p>
               <p>
-                The house we design is sited around what we find there. We build it from materials that weather well and
-                detail it to last a hundred years.
+                The house is then placed, structured and detailed around those findings, with assemblies specified for a
+                hundred-year service life.
               </p>
             </Reveal>
 

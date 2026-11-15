@@ -17,8 +17,8 @@ export default function PrivacyPage() {
       </p>
       <h2>What we collect</h2>
       <p>
-        When you send a project brief we receive the details you enter: your name, email, phone number if given, the site
-        location and your message. We use them only to reply to you and to discuss a possible project.
+        When you send a project brief we receive the details you enter: your name, email, phone number if given, the
+        property location and your message. We use them only to reply to you and to discuss a possible project.
       </p>
       <h2>What we don’t do</h2>
       <p>

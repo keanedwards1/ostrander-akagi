@@ -43,7 +43,7 @@ export const projects: Project[] = [
     summary:
       "Two low cedar volumes set into tall grass, angled to frame the reservoir and turn their backs on the afternoon wind.",
     story: [
-      "The site is an open shoulder of grazing land above Nicasio Reservoir, where fog arrives most summer evenings and the wind rarely stops. The owners asked for a house that would feel sheltered without hiding from the landscape they had bought it for.",
+      "The lot is an open shoulder of grazing land above Nicasio Reservoir, where fog arrives most summer evenings and the wind rarely stops. The owners asked for a house that would feel sheltered without hiding from the landscape they had bought it for.",
       "We split the programme into two volumes, one for living and one for sleeping, and set them at a slight angle to each other. The gap between them makes a sheltered court on the lee side. Each room has one long view instead of glass on every wall.",
       "Cladding is unfinished western red cedar that will weather to the silver of the old ranch buildings below. Roofs are standing-seam steel, Class A, and the landscape returns to native bunchgrass within a few metres of the walls.",
     ],

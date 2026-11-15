@@ -12,9 +12,9 @@ const LABELS: Record<string, string> = {
   name: "Your name",
   email: "Email",
   phone: "Phone",
-  location: "Site location",
+  location: "Property location",
   type: "Project type",
-  message: "About the site",
+  message: "Project description",
 };
 
 const field =
@@ -109,7 +109,7 @@ export function BriefForm() {
         </div>
         <div className="border-b border-rule p-5 md:p-6">
           <label htmlFor="location" className="label text-graphite">
-            Site location <span aria-hidden="true">*</span>
+            Property location <span aria-hidden="true">*</span>
           </label>
           <input id="location" name="location" required placeholder="e.g. Mill Valley, off Panoramic Hwy" defaultValue={v.location} aria-invalid={!!e.location} aria-describedby={describe("location")} className={field} />
           <Err id="location-error" msg={e.location} />
@@ -162,10 +162,10 @@ export function BriefForm() {
 
       <div className="border-b border-rule p-5 md:p-6">
         <label htmlFor="message" className="label text-graphite">
-          About the site <span aria-hidden="true">*</span>
+          Project description <span aria-hidden="true">*</span>
         </label>
         <p id="message-hint" className="mt-1 text-small text-graphite">
-          Slope, views, the house you have now (if any), and what you hope for.
+          Lot size and slope, any existing structure, the scope you have in mind, and anything you know about zoning or easements.
         </p>
         <textarea id="message" name="message" rows={6} required defaultValue={v.message} aria-invalid={!!e.message} aria-describedby={describe("message", "message-hint")} className={`${field} resize-y`} />
         <Err id="message-error" msg={e.message} />

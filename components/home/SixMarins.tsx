@@ -61,14 +61,14 @@ export function SixMarins() {
   return (
     <section aria-labelledby="marins-title" className="border-t border-rule bg-paper py-[var(--section-y)]">
       <div className="shell">
-        <SectionHead sheet="A-300" title="Site analysis" meta="Six microclimates, one county" />
+        <SectionHead sheet="A-300" title="Climate zones" meta="Six microclimates, one county" />
         <div className="grid-12 mt-12 items-end gap-y-6 md:mt-20">
           <h2 id="marins-title" className="heading col-span-4 text-h2 md:col-span-6">
             Six Marins.
           </h2>
           <p className="col-span-4 max-w-[48ch] text-graphite md:col-span-5 md:col-start-8">
-            Marin is small on a map, but a twenty-minute drive can take you through six climates. Each one asks something
-            different of a house.
+            A twenty-minute drive in Marin crosses six distinct building environments. Each one changes the structure,
+            the envelope and the code requirements of a house.
           </p>
         </div>
       </div>

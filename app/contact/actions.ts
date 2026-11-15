@@ -17,7 +17,7 @@ const schema = z.object({
     .trim()
     .max(40)
     .refine((v) => v === "" || /^[+()\d\s.-]{7,}$/.test(v), { error: "Please enter a phone number, or leave this blank." }),
-  location: z.string().trim().min(2, { error: "Please tell us roughly where the site is." }).max(120),
+  location: z.string().trim().min(2, { error: "Please tell us where the property is." }).max(120),
   type: z.enum(["New house", "Renovation", "Addition or ADU", "Not sure yet"], {
     error: "Please choose the kind of project.",
   }),
@@ -26,7 +26,7 @@ const schema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, { error: "A sentence or two about the site and what you hope for helps us reply well (20 characters minimum)." })
+    .min(20, { error: "Please describe the project in a sentence or two (20 characters minimum)." })
     .max(4000),
 });
 type BriefInput = z.infer<typeof schema>;
@@ -53,7 +53,7 @@ export async function submitBrief(_prev: BriefState, formData: FormData): Promis
   const text = [
     `New project brief from ${b.name} <${b.email}>`,
     b.phone && `Phone: ${b.phone}`,
-    `Site: ${b.location}`,
+    `Property: ${b.location}`,
     `Type: ${b.type}`,
     b.budget && `Budget: ${b.budget}`,
     b.timing && `Timing: ${b.timing}`,

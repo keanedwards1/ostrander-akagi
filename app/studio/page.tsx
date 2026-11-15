@@ -27,7 +27,7 @@ const people = [
 ];
 
 const values = [
-  ["Site first", "We walk every site before we draw, and again in a different season before we finish."],
+  ["Feasibility first", "Surveys, soils and zoning review are complete before design starts, and sun and wind are recorded in two seasons."],
   ["Few materials, well made", "We use a short list of materials and detail each one carefully, so it ages well in Marin’s weather."],
   ["Small on purpose", "Nine people working on a handful of houses at a time. A principal leads every project."],
   ["Built to stay", "We choose durable assemblies and details that can be repaired, so a house can outlast its first owners."],

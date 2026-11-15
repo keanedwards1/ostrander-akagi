@@ -12,7 +12,7 @@ export default function AccessibilityPage() {
   return (
     <LegalPage sheet="G-002" eyebrow="Accessibility" title="Accessibility statement" updated="November 2026">
       <p>
-        We want everyone to be able to use this site. It is designed and tested to meet the Web Content Accessibility
+        We want everyone to be able to use this website. It is designed and tested to meet the Web Content Accessibility
         Guidelines (WCAG) 2.2 at level AA.
       </p>
       <h2>What we’ve done</h2>

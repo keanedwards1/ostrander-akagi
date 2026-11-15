@@ -7,8 +7,8 @@ import type { PhotoKey } from "@/content/photos";
 /** The site's single call to action, closing every page over a full-bleed photograph. */
 export function ClosingCta({
   image = "marin-headlands",
-  heading = "Tell us about your site.",
-  body = "Most projects begin with a walk. Share a few details and we’ll arrange a visit, usually within two weeks.",
+  heading = "Tell us about your project.",
+  body = "Send a short brief and we’ll schedule an introductory call and a property visit, usually within two weeks.",
 }: {
   image?: PhotoKey;
   heading?: string;

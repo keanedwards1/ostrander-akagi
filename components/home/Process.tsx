@@ -10,33 +10,33 @@ type Step = { title: string; time: string; body: string; image: PhotoKey | "sket
 
 const steps: Step[] = [
   {
-    title: "Walk the site",
+    title: "Survey and feasibility",
     time: "Weeks 1-3",
-    body: "We walk the land at different hours and in different weather, map sun, wind and views, and meet the planning department before we draw a line.",
+    body: "Topographic and boundary survey, geotechnical report, zoning and setback review, and a pre-application meeting with the planning department.",
     image: "mist-hills",
   },
   {
-    title: "Sketch",
+    title: "Schematic design",
     time: "Weeks 4-10",
-    body: "Hand sketches and rough models, tested against the budget early. You see three distinct directions, and we choose one together.",
+    body: "Plans, sections and massing studies, drawn by hand and modelled, with an early cost estimate. We develop three options and you select one.",
     image: "sketch",
   },
   {
-    title: "Drawings & permits",
+    title: "Design development and permits",
     time: "Months 3-9",
-    body: "Design development, engineering and the permit set, including coastal and design review where they apply. We handle every submission.",
+    body: "Structural and civil engineering, Title 24 energy compliance and the permit set, including coastal and design review where required. We prepare and track every submission.",
     image: "roof-detail",
   },
   {
-    title: "Build",
+    title: "Construction administration",
     time: "Months 10-24",
-    body: "We stay on through construction with weekly site visits, and we review every shop drawing. You choose the builder with our help.",
+    body: "We run the contractor bid with you, then make weekly field visits and answer RFIs, review submittals and shop drawings, and check each pay application.",
     image: "framing",
   },
   {
-    title: "Live in it",
-    time: "Year one, and after",
-    body: "We walk through the house a year after you move in, and leave a maintenance guide written for it: which finishes to oil and which to leave alone.",
+    title: "Closeout and warranty",
+    time: "Months 24-36",
+    body: "Punch list, final inspection and certificate of occupancy, then an eleven-month warranty inspection and an operations and maintenance manual for the house.",
     image: "garden-living",
   },
 ];
@@ -85,10 +85,10 @@ export function Process() {
         <SectionHead sheet="A-400" title="Approach" meta="Five phases · one team throughout" />
         <div className="grid-12 mt-12 items-end gap-y-6 md:mt-20">
           <h2 id="process-title" className="heading col-span-4 text-h2 md:col-span-7">
-            From a first walk to the last key.
+            From feasibility to certificate of occupancy.
           </h2>
           <p className="col-span-4 max-w-[44ch] text-graphite md:col-span-4 md:col-start-9">
-            The same small team stays with your house from the first site visit to the year after you move in.
+            The same principal and project architect stay on the project from the first survey to the end of the warranty period.
           </p>
         </div>
 

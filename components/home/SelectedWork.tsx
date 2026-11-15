@@ -52,8 +52,8 @@ export function SelectedWork() {
             Five houses, from the coast to the bay.
           </h2>
           <p className="col-span-4 max-w-[44ch] text-graphite md:col-span-4 md:col-start-9">
-            New houses and renovations in Nicasio, Mill Valley, Sausalito, Belvedere and Lagunitas, each designed for
-            one site and one family.
+            New houses and renovations in Nicasio, Mill Valley, Sausalito, Belvedere and Lagunitas, from 1,100 to 4,100
+            square feet.
           </p>
         </div>
 

@@ -6,18 +6,18 @@ import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Approach",
   description:
-    "How Ostrander Akagi Architects works: site study, design, permits including coastal review, construction administration, and fees for custom homes in Marin County.",
+    "How Ostrander Akagi Architects works: feasibility, design, permits including coastal review, construction administration and fees for custom homes in Marin County.",
   path: "/approach",
   image: "/images/framing.jpg",
 });
 
 const phases = [
-  ["Site study", "Weeks 1-3", "Survey review, zoning and coastal constraints, sun and wind studies, and a first meeting with planning staff."],
+  ["Survey and feasibility", "Weeks 1-3", "Topographic and boundary survey, geotechnical report, zoning and coastal constraints, solar and wind studies, and a pre-application meeting with planning staff."],
   ["Schematic design", "Weeks 4-10", "Three distinct directions in sketches and models, tested against your budget, narrowed to one."],
   ["Design development", "Months 3-5", "Plans, sections and materials resolved with structural, civil and landscape consultants."],
   ["Permits", "Months 5-9", "Design review, coastal development permits where needed, and the building permit set."],
   ["Construction documents", "Months 6-10", "Detailed drawings and specifications for bidding and building."],
-  ["Construction", "Months 10-24", "Builder selection with you, weekly site visits, shop drawing review and close-out."],
+  ["Construction administration", "Months 10-24", "Contractor bidding and selection, weekly field visits, RFIs, submittal and shop drawing review, pay applications and closeout."],
 ];
 
 const services = [
@@ -37,11 +37,11 @@ const faqs = [
   ],
   [
     "How long does a new house take?",
-    "Typically two to three years from first walk to move-in. Permitting is the most variable phase, especially in the Coastal Zone.",
+    "Typically two to three years from the initial survey to certificate of occupancy. Permitting is the most variable phase, especially in the Coastal Zone.",
   ],
   [
     "Do you work outside Marin?",
-    "Yes, in San Francisco and occasionally Sonoma. Most of our work is within an hour of the studio so we can be on site every week.",
+    "Yes, in San Francisco and occasionally Sonoma. Most of our work is within an hour of the studio, which keeps weekly field visits practical.",
   ],
   [
     "Can you help before we buy a property?",
@@ -57,7 +57,7 @@ export default function ApproachPage() {
         eyebrow="Approach"
         meta="Six phases · one team"
         title="Six phases, one team from start to finish."
-        lede="We take a small number of projects at a time, so the people you meet on the first walk are the people who see your house built."
+        lede="We take a small number of projects at a time. The principal and project architect at your first meeting stay with the project through construction."
         image="framing"
       />
 

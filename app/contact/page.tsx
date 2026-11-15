@@ -7,15 +7,15 @@ import { BriefForm } from "./BriefForm";
 export const metadata = pageMetadata({
   title: "Begin a project",
   description:
-    "Start a project with Ostrander Akagi Architects. Tell us about your site in Marin County or San Francisco and we’ll arrange a visit, usually within two weeks.",
+    "Start a project with Ostrander Akagi Architects. Send a brief about your property in Marin County or San Francisco and we’ll schedule an initial visit, usually within two weeks.",
   path: "/contact",
   image: "/images/marin-headlands.jpg",
 });
 
 const next = [
-  ["We read it", "A principal reads every brief and replies within two working days."],
-  ["A short call", "Twenty minutes to understand the site, the budget and the timing."],
-  ["A site walk", "We visit, usually within two weeks, and send a note on what we saw."],
+  ["Review", "A principal reviews every inquiry and replies within two working days."],
+  ["Introductory call", "Twenty minutes on the property, the budget and the schedule."],
+  ["Property visit", "We visit within two weeks and send a written summary of constraints and next steps."],
 ];
 
 export default function ContactPage() {
@@ -26,9 +26,9 @@ export default function ContactPage() {
           <SectionHead sheet="A-900" title="Begin a project" meta="Project brief" />
           <div className="grid-12 mt-10 gap-y-14 md:mt-16">
             <div className="col-span-4 md:col-span-5">
-              <h1 className="display text-h1">Tell us about your site.</h1>
+              <h1 className="display text-h1">Tell us about your project.</h1>
               <p className="mt-8 max-w-[42ch] text-lede text-graphite">
-                A few details are enough to start. We’ll reply within two working days to arrange a call and a walk.
+                A few details are enough to start. We reply within two working days to schedule an introductory call and a property visit.
               </p>
 
               <ol className="mt-12 border-t border-rule-strong">

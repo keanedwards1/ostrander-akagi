@@ -10,7 +10,7 @@ export const site = {
   legalName: "Ostrander Akagi Architects, Inc.",
   tagline: "Architects for Marin County and San Francisco",
   description:
-    "Ostrander Akagi is a residential architecture studio in Sausalito, designing houses across Marin County and San Francisco for their particular sites, built to last a century.",
+    "Ostrander Akagi is a residential architecture practice in Sausalito providing full architectural services for new houses and renovations across Marin County and San Francisco.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ostranderakagi.example").replace(/\/$/, ""),
   founded: 2009,
   phone: { display: "(415) 555-0142", href: "tel:+14155550142" },

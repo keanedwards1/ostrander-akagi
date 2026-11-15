@@ -37,7 +37,7 @@ const materials: { code: string; name: string; spec: string; image: PhotoKey }[]
   {
     code: "M-06",
     name: "Daylight",
-    spec: "Measured on every site and drawn into every room.",
+    spec: "Modelled for every project, room by room.",
     image: "light-slats",
   },
 ];

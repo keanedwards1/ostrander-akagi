@@ -33,9 +33,9 @@ export const posts: Post[] = [
         ],
       },
       {
-        heading: "Start with a site study",
+        heading: "Commission the surveys first",
         paragraphs: [
-          "The most useful early work is a careful site study: wetlands and creeks, slope stability, public views, and how the lot will be affected by sea-level rise over the life of the house. These questions shape what can be built and where, and answering them before design begins avoids redesign later.",
+          "Commission surveys and reports before design begins: wetland and creek setbacks, a geotechnical report on slope stability, public view corridors, and a sea-level rise assessment for the life of the house. These questions shape what can be built and where, and answering them before design begins avoids redesign later.",
           "We also meet planning staff early, with sketches rather than finished drawings. A short conversation at that stage often clarifies which issues will matter most for a particular parcel.",
         ],
       },
@@ -95,7 +95,7 @@ export const posts: Post[] = [
       {
         heading: "The work happens before the pour",
         paragraphs: [
-          "Everything visible is decided in the formwork: board width, how the joints line up with openings, where the tie holes fall. We draw the formwork as carefully as the wall itself and review a full-size mock-up on site before the first pour.",
+          "Everything visible is decided in the formwork: board width, how the joints line up with openings, where the tie holes fall. We draw the formwork as carefully as the wall itself and review a full-size mock-up panel before the first pour.",
           "Mix, vibration and weather all affect the surface. A good concrete contractor will tell you which of these they can control and which they cannot. We plan for that variation.",
         ],
       },

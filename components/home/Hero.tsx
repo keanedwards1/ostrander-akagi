@@ -36,8 +36,8 @@ export function Hero() {
           </h1>
           <div className="col-span-4 md:col-span-7 lg:col-span-3 lg:pb-3">
             <p className="max-w-[34ch] text-body text-vellum/90">
-              A small studio in Sausalito designing homes across Marin and San Francisco, shaped by each site and built to
-              last a century.
+              An architecture practice in Sausalito providing full services for new houses and major renovations across
+              Marin and San Francisco, from feasibility through construction administration.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link href={site.cta.href} className="btn btn-vellum">

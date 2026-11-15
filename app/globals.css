@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Fogline — plan-set design tokens
+   Vellum paper, graphite ink, hairline rules, one green accent.
+   Every text/background pair is checked in scripts/contrast.ts.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-vellum: #f5f4ef;
+  --color-paper: #fbfaf7;
+  --color-ink: #121212;
+  --color-graphite: #55554f;
+  --color-rule: #d9d7cf;
+  --color-rule-strong: #b9b6ab;
+  /* Borders that identify interactive controls: ≥3:1 on vellum and paper (WCAG 1.4.11) */
+  --color-control: #85837a;
+  --color-bay: #2f4a3a;
+  --color-bay-soft: #dfe5df;
+  --color-basalt: #161715;
+  --color-fog: #e9e7e1;
+  --color-fog-muted: #a8a69e;
+
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Fluid type scale (≈1.25 ratio, 375px → 1600px) */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: clamp(1.0625rem, 1.01rem + 0.22vw, 1.1875rem);
+  --text-body--line-height: 1.6;
+  --text-lede: clamp(1.1875rem, 1.06rem + 0.55vw, 1.5rem);
+  --text-lede--line-height: 1.45;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h2: clamp(2rem, 1.45rem + 2.35vw, 3.75rem);
+  --text-h2--line-height: 1.02;
+  --text-h1: clamp(2.625rem, 1.55rem + 4.6vw, 6.25rem);
+  --text-h1--line-height: 0.98;
+  --text-display: clamp(3rem, 1.2rem + 7.7vw, 9.25rem);
+  --text-display--line-height: 0.92;
+
+  --ease-drafting: cubic-bezier(0.22, 0.61, 0.24, 1);
+}
+
+:root {
+  --gutter: clamp(1rem, 0.55rem + 2.2vw, 3rem);
+  --col-gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  --section-y: clamp(5rem, 3.5rem + 7vw, 11rem);
+  --header-h: 4.5rem;
+  --max: 1680px;
+  color-scheme: light;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 3.75rem;
+  }
+}
+
+@layer base {
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  background: var(--color-vellum);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-bay);
+  color: var(--color-vellum);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* Focus: always visible for keyboard users, never for mouse clicks */
+:focus-visible {
+  outline: 2px solid var(--color-bay);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-fog);
+}
+
+}
+
+@layer components {
+/* ── Layout primitives ─────────────────────────────────────────────────── */
+.shell {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+@media (min-width: 768px) {
+  .grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Faint 12-column drafting grid, drawn behind selected sections */
+.drafting-grid {
+  position: relative;
+  isolation: isolate;
+}
+.drafting-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc((100% - 11 * var(--col-gap)) / 12),
+    color-mix(in oklab, var(--color-rule) 55%, transparent) calc((100% - 11 * var(--col-gap)) / 12),
+    color-mix(in oklab, var(--color-rule) 55%, transparent) calc((100% - 11 * var(--col-gap)) / 12 + 1px),
+    transparent calc((100% - 11 * var(--col-gap)) / 12 + 1px),
+    transparent calc((100% - 11 * var(--col-gap)) / 12 + var(--col-gap))
+  );
+  background-clip: content-box;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+@media (max-width: 767px) {
+  .drafting-grid::before {
+    display: none;
+  }
+}
+
+/* ── Type primitives ───────────────────────────────────────────────────── */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 450;
+}
+
+.display {
+  font-weight: 380;
+  letter-spacing: -0.045em;
+  font-variation-settings: "wght" 380;
+}
+
+.heading {
+  font-weight: 420;
+  letter-spacing: -0.032em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-fog p + p {
+  margin-top: 1.1em;
+}
+.prose-fog h2 {
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+}
+.prose-fog a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* ── Links ─────────────────────────────────────────────────────────────── */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 420ms var(--ease-drafting);
+  padding-bottom: 2px;
+}
+.link-draw:hover,
+.link-draw:focus-visible,
+.link-draw[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 500;
+}
+.link-arrow svg {
+  transition: transform 320ms var(--ease-drafting);
+}
+.link-arrow:hover svg,
+.link-arrow:focus-visible svg {
+  transform: translateX(4px);
+}
+
+/* ── Plates: photographs with print crop marks ─────────────────────────── */
+.plate {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-rule);
+}
+.plate img {
+  transition: transform 1200ms var(--ease-drafting), filter 600ms ease;
+}
+.plate-link:hover .plate img,
+.plate-link:focus-visible .plate img {
+  transform: scale(1.025);
+}
+.crop-marks {
+  position: relative;
+}
+.crop-marks::before,
+.crop-marks::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  border-color: var(--color-ink);
+  border-style: solid;
+}
+.crop-marks::before {
+  top: -8px;
+  left: -8px;
+  border-width: 1px 0 0 1px;
+}
+.crop-marks::after {
+  bottom: -8px;
+  right: -8px;
+  border-width: 0 1px 1px 0;
+}
+.plate-link:hover .crop-marks::before,
+.plate-link:hover .crop-marks::after,
+.plate-link:focus-visible .crop-marks::before,
+.plate-link:focus-visible .crop-marks::after {
+  opacity: 1;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  border: 1px solid transparent;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease;
+  white-space: nowrap;
+}
+.btn svg {
+  transition: transform 320ms var(--ease-drafting);
+}
+.btn:hover svg,
+.btn:focus-visible svg {
+  transform: translateX(3px);
+}
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-vellum);
+}
+.btn-ink:hover {
+  background: var(--color-bay);
+}
+.btn-vellum {
+  background: var(--color-vellum);
+  color: var(--color-ink);
+}
+.btn-vellum:hover {
+  background: var(--color-paper);
+}
+.btn-sm {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+/* ── Hand-drawn lines draw themselves ──────────────────────────────────── */
+/* Dash pattern 1-on/3-off; starting at offset 2 keeps every dash (and its
+   round cap) off the path while hidden, so nothing shows before it draws. */
+.pen-draw path[pathLength] {
+  stroke-dasharray: 1 3;
+  stroke-dashoffset: 2;
+}
+.pen-draw.is-drawn path[pathLength] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--pen-dur, 1400ms) var(--ease-drafting) var(--pen-delay, 0ms);
+}
+.pen-draw path.dash {
+  opacity: 0;
+}
+.pen-draw.is-drawn path.dash {
+  opacity: 1;
+  transition: opacity 600ms ease var(--pen-delay, 0ms);
+}
+
+/* ── Reveal on scroll ──────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 900ms var(--ease-drafting),
+    transform 900ms var(--ease-drafting);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* If scripts never run, nothing stays hidden */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--color-rule);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .pen-draw path[pathLength] {
+    stroke-dashoffset: 0;
+  }
+  .pen-draw path.dash {
+    opacity: 1;
+  }
+}
+
+@media print {
+  header[data-site-header],
+  footer[data-site-footer],
+  .no-print {
+    display: none !important;
+  }
+}

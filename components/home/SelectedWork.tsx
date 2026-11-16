@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Arrow, SectionHead } from "@/components/ui";
-import { projects, type Project } from "@/content/projects";
+import { featuredProjects, projects, type Project } from "@/content/projects";
 
 /**
  * Editorial index: plates of different sizes set off the grid like a
@@ -46,7 +46,7 @@ export function SelectedWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="pb-[var(--section-y)]">
       <div className="shell">
-        <SectionHead sheet="A-200" title="Selected work" meta={`${String(projects.length).padStart(2, "0")} projects · 2022-2025`} />
+        <SectionHead sheet="A-200" title="Selected work" meta={`${String(featuredProjects.length).padStart(2, "0")} of ${projects.length} projects`} />
         <div className="grid-12 mt-12 items-end gap-y-6 md:mt-20">
           <h2 id="work-title" className="heading col-span-4 text-h2 md:col-span-7">
             Five houses, from the coast to the bay.
@@ -58,14 +58,14 @@ export function SelectedWork() {
         </div>
 
         <div className="grid-12 mt-14 gap-y-16 md:mt-24 md:gap-y-10">
-          {projects.map((p, i) => (
+          {featuredProjects.map((p, i) => (
             <Card key={p.slug} p={p} slot={slots[i % slots.length]} i={i} />
           ))}
         </div>
 
         <div className="mt-20 flex justify-end border-t border-rule pt-5">
           <Link href="/work" className="link-arrow">
-            All projects
+            All {projects.length} projects
             <Arrow />
           </Link>
         </div>

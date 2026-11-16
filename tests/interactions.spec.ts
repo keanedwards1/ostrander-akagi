@@ -78,5 +78,15 @@ test("work filter updates the list and announces the count", async ({ page }) =>
   await page.goto("/work");
   await page.getByRole("button", { name: "Renovations" }).click();
   await expect(page.getByRole("button", { name: "Renovations" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText(/Showing 2 of 5/)).toBeVisible();
+  await expect(page.getByText(/Showing 9 of 25/)).toBeVisible();
+});
+
+test("work index view lists every project as a table row with a link", async ({ page }) => {
+  await page.goto("/work");
+  await page.getByRole("button", { name: "Index" }).click();
+  const table = page.getByRole("table", { name: /Project index/ });
+  await expect(table.locator("tbody tr")).toHaveCount(25);
+  await table.getByRole("link", { name: "Olema Farmhouse" }).click();
+  await expect(page).toHaveURL(/\/work\/olema-farmhouse$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olema Farmhouse");
 });

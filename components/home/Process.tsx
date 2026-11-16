@@ -25,7 +25,8 @@ const steps: Step[] = [
     title: "Survey and feasibility",
     time: "Weeks 1-3",
     body: "Topographic and boundary survey, geotechnical report, zoning and setback review, and a pre-application meeting with the planning department.",
-    image: "A-001",
+    image: "mist-hills",
+    sheet: "A-001",
   },
   {
     title: "Schematic design",
@@ -37,14 +38,14 @@ const steps: Step[] = [
     title: "Design development and permits",
     time: "Months 3-9",
     body: "Structural and civil engineering, Title 24 energy compliance and the permit set, including coastal and design review where required. We prepare and track every submission.",
-    image: "A-201",
+    image: "roof-detail",
+    sheet: "A-201",
   },
   {
     title: "Construction administration",
     time: "Months 10-24",
     body: "We run the contractor bid with you, then make weekly field visits and answer RFIs, review submittals and shop drawings, and check each pay application.",
-    image: "framing",
-    sheet: "A-501",
+    image: "A-501",
   },
   {
     title: "Closeout and warranty",
@@ -99,7 +100,8 @@ function SheetLink({ id }: { id: SheetId }) {
 /**
  * Five phases. On larger screens a sticky plate on the left changes as each
  * phase scrolls past; on phones every phase carries its own image. The early
- * phases show the sheets they produce, from the Hillside House set.
+ * Two phases (never adjacent) show a sheet they produce from the Hillside House
+ * set; every phase that produces a sheet links to it.
  */
 export function Process() {
   const [active, setActive] = useState(0);

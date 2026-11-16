@@ -16,7 +16,7 @@
  * real practice.
  */
 
-export type License = "Unsplash License" | "CC0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
+export type License = "Unsplash License" | "Pexels License" | "CC0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
 
 export type Photo = {
   key: string;
@@ -42,8 +42,15 @@ const unsplash = (id: string, cdnPath: string) => ({
   license: "Unsplash License" as const,
 });
 
+const pexels = (id: number) => ({
+  sourcePage: `https://www.pexels.com/photo/${id}/`,
+  download: `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?cs=srgb&fm=jpg&w=3000`,
+  license: "Pexels License" as const,
+});
+
 const LICENSE_URLS: Record<License, string> = {
   "Unsplash License": "https://unsplash.com/license",
+  "Pexels License": "https://www.pexels.com/license/",
   CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
   "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
   "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -273,6 +280,148 @@ export const photos = [
     sourcePage: "https://commons.wikimedia.org/wiki/File:Foggy_Marin_Headlands_California_Bay_Area_(28319994443).jpg",
     download: "https://upload.wikimedia.org/wikipedia/commons/7/7c/Foggy_Marin_Headlands_California_Bay_Area_%2828319994443%29.jpg",
     focus: "50% 70%",
+  },
+  // ── Project archive ─────────────────────────────────────────────────────
+  {
+    key: "bluff-house",
+    alt: "A stone house with a grey slate hipped roof sits among scrub on a headland above a calm grey sea.",
+    author: "Jack Church",
+    sourceTitle: "A house on a hill overlooking the ocean",
+    ...unsplash("NFdta9ebqIM", "photo-1633018361352-94de30de9cac"),
+  },
+  {
+    key: "field-house",
+    alt: "A small dark house stands far off across a wide field of tall golden grass under a flat grey sky.",
+    author: "Shpëtim Ujkani",
+    sourceTitle: "A field of tall grass with a house in the distance (Iceland)",
+    ...unsplash("-LWaI1CqYTY", "photo-1726579208961-c4579d155834"),
+  },
+  {
+    key: "marshall-cottage",
+    alt: "A black timber cottage with a steep gable roof at the end of a grassy track, with water beyond.",
+    author: "Tegan Conway",
+    sourceTitle: "A cabin in afternoon light in Grótta, Reykjavik, Iceland",
+    ...unsplash("Rr3bQO51hAY", "photo-1754002632148-0911013081d7"),
+  },
+  {
+    key: "black-barn",
+    alt: "A black-clad house of two gabled volumes at the edge of a wood, its windows lit at dusk.",
+    author: "Clay Banks",
+    sourceTitle: "Black cabin (Jeffersonville, NY, USA)",
+    ...unsplash("UEhjiKh63Ek", "photo-1724931420584-d360afc3e1f8"),
+  },
+  {
+    key: "olema-farmhouse",
+    alt: "A white clapboard farmhouse with two brick chimneys and a cedar shingle roof, set back across a mown field.",
+    author: "Derek Torsani",
+    sourceTitle: "Structural shot of white and gray concrete house under cloudy sky",
+    ...unsplash("9gwPgCa8y-E", "photo-1508330570239-ce7cabceee22"),
+  },
+  {
+    key: "hicks-valley-house",
+    alt: "A long barn-form house with a standing-seam roof and a deep porch, lit from inside at twilight.",
+    author: "Cole Ankney",
+    sourceTitle: "Barn home at twilight",
+    ...unsplash("ZdJ6eIKN3G0", "photo-1608429835892-30be51ea4d6c"),
+  },
+  {
+    key: "beach-house",
+    alt: "A weathered beach house with a wall of angled windows sits on a rock revetment above the sand.",
+    author: "Davis Patton",
+    sourceTitle: "House on the coast of Oregon (Yachats, OR, USA)",
+    ...unsplash("4C4Nnxk0aJY", "photo-1654559595621-27e662e1bf3c"),
+  },
+  {
+    key: "forest-knolls-cabin",
+    alt: "A small red-painted cabin with a wide timber deck among tall redwood trunks.",
+    author: "Fabio Sasso",
+    sourceTitle: "Small red cabin nestled among tall redwood trees (Big Sur, CA, USA)",
+    ...unsplash("0VRKq3Mq9zM", "photo-1767318984222-907e0560d5a5"),
+  },
+  {
+    key: "kentfield-interior",
+    alt: "An open living room and kitchen with white oak panelling, a pale sofa and a low timber table.",
+    author: "Clay Banks",
+    sourceTitle: "Contemporary home (Accord, NY, USA)",
+    ...unsplash("Hnec2oEbbxk", "photo-1774200981075-a728eaaa3824"),
+  },
+  {
+    key: "attic-bath",
+    alt: "A bathroom under a sloping pine ceiling with a skylight, a freestanding tub and a glass shower.",
+    author: "Clay Banks",
+    sourceTitle: "Modern bathroom (Roscoe, NY, USA)",
+    ...unsplash("eoW38D7kq_Q", "photo-1714399764617-721ed81d847e"),
+  },
+  {
+    key: "garden-studio",
+    alt: "A small dark timber studio in the shade of a broad old tree, on a mown lawn.",
+    author: "Clay Banks",
+    sourceTitle: "Countryside cabin (Kingston, NY, USA)",
+    focus: "72% 60%",
+    ...unsplash("RtWtgFMO6kQ", "photo-1727183774520-c4f62e71c230"),
+  },
+  {
+    key: "fairfax-house",
+    alt: "A two-storey timber house with a lit porch in a clearing of tall trees at dusk.",
+    author: "Clay Banks",
+    sourceTitle: "Cozy cabin (Eldred, NY, USA)",
+    ...unsplash("obnpdOXBaU8", "photo-1721739263063-969dfdc5062f"),
+  },
+  {
+    key: "bunkhouse",
+    alt: "A small steep-roofed board cabin stands alone on a dry grassy slope.",
+    author: "Andris Gangis",
+    sourceTitle: "A small wooden cabin in a grassy field",
+    ...unsplash("T5nshtRMNmE", "photo-1725381914141-19d86519fafe"),
+  },
+  {
+    key: "ridge-cabin",
+    alt: "A dark timber cabin with a low pitched roof sits on an exposed hilltop under heavy cloud.",
+    author: "Marek Piwnicki",
+    sourceTitle: "Isolated wooden cabin on a hill under an overcast sky (Norway)",
+    ...unsplash("S2L66HUTAzE", "photo-1783186324536-767fadb67763"),
+  },
+  {
+    key: "three-gables",
+    alt: "A row of dark gabled forms low on a green field under heavy storm cloud.",
+    author: "Alex Andrews",
+    sourceTitle: "Black and white house under thick clouds",
+    ...pexels(833192),
+  },
+  {
+    key: "dogtown-studio",
+    alt: "A black timber studio with a lit window at the end of a gravel path, at dusk.",
+    author: "Rachel Claire",
+    sourceTitle: "Modern countryside house exterior",
+    ...pexels(8112856),
+  },
+  {
+    key: "guest-house",
+    alt: "A small timber guest house with tall glass panels and a timber stair, under a spreading tree.",
+    author: "Roberto Nickson",
+    sourceTitle: "Wooden house with glass panels and a wooden staircase (Topanga, CA, USA)",
+    ...pexels(8755443),
+  },
+  {
+    key: "a-frame",
+    alt: "An A-frame cabin with a black metal roof and a timber porch among tall pines.",
+    author: "Ron Lach",
+    sourceTitle: "A modern cabin in the woods",
+    ...pexels(9209878),
+  },
+  {
+    key: "gable-addition",
+    alt: "A white rendered gable with a tall glazed end wall above timber-framed folding doors.",
+    author: "Mike Bird",
+    sourceTitle: "White 2-storey house",
+    ...pexels(145661),
+  },
+  {
+    key: "terrace-house",
+    alt: "A dark single-storey house with a deep timber deck under a slatted steel pergola.",
+    author: "Max Vakhtbovych",
+    sourceTitle: "Terrace in house",
+    ...pexels(7587879),
   },
 ] as const satisfies readonly Photo[];
 

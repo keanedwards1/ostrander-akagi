@@ -13,7 +13,7 @@ export default function CreditsPage() {
   return (
     <LegalPage sheet="G-003" eyebrow="Credits" title="Photo credits">
       <p>
-        Photographs come from Unsplash (Unsplash License) and Wikimedia Commons (Creative Commons licences as noted). All
+        Photographs come from Unsplash (Unsplash License), Pexels (Pexels License) and Wikimedia Commons (Creative Commons licences as noted). All
         images are resized and colour-graded for this website; adapted Creative Commons BY-SA images are shared under the
         same licence. The buildings shown illustrate this concept website and are not the work of Ostrander Akagi Architects.
       </p>

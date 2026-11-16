@@ -35,7 +35,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   const facts = [
     ["Location", `${p.town}, Marin County`],
-    ["Completed", String(p.year)],
+    p.status ? ["Status", `${p.status}, completion ${p.year}`] : ["Completed", String(p.year)],
     ["Type", p.type],
     ["Area", p.area],
     ["Climate", p.climate],
@@ -87,6 +87,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </section>
 
+      {p.gallery.length > 1 && (
       <section aria-label="Gallery" className="pb-[var(--section-y)]">
         <div className="shell grid gap-[var(--col-gap)] md:grid-cols-12">
           {p.gallery.slice(1).map((k, i) => (
@@ -104,6 +105,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           ))}
         </div>
       </section>
+      )}
 
       <nav aria-label="Next project" className="border-t border-rule">
         <div className="shell">
@@ -134,7 +136,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             "@type": "CreativeWork",
             name: p.name,
             description: p.summary,
-            dateCreated: String(p.year),
+            ...(p.status ? {} : { dateCreated: String(p.year) }),
             image: `${site.url}/images/${p.hero}.jpg`,
             creator: { "@id": `${site.url}/#studio` },
             locationCreated: { "@type": "Place", name: `${p.town}, California` },

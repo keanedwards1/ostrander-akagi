@@ -9,7 +9,7 @@ test("every photo has alt text, a credit, a licence, a source and a file", () =>
     expect(p.alt.length, p.key).toBeGreaterThan(20);
     expect(p.author.length, p.key).toBeGreaterThan(1);
     expect(p.license, p.key).toBeTruthy();
-    expect(p.sourcePage, p.key).toMatch(/^https:\/\/(unsplash\.com|commons\.wikimedia\.org)\//);
+    expect(p.sourcePage, p.key).toMatch(/^https:\/\/(unsplash\.com|www\.pexels\.com|commons\.wikimedia\.org)\//);
     expect(fs.existsSync(path.join(process.cwd(), "public/images", `${p.key}.jpg`)), p.key).toBe(true);
     expect((meta as Record<string, unknown>)[p.key], p.key).toBeTruthy();
   }

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { SheetDrawing } from "@/components/brand/SheetDrawing";
 import { Photo } from "@/components/Photo";
+import { sheet } from "@/content/drawings";
 import type { Project } from "@/content/projects";
 
 const FILTERS = ["All", "New house", "Renovation"] as const;
@@ -61,6 +63,32 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               </Link>
             </li>
           ))}
+          {filter !== "Renovation" && (
+            <li className={shown.length % 2 === 1 ? "md:mt-32" : ""}>
+              <Link href="/drawings" className="plate-link group block">
+                <div className="crop-marks">
+                  <div className="plate relative flex aspect-[4/5] flex-col justify-center border border-rule-strong bg-paper p-5 md:p-8">
+                    <SheetDrawing id="A-102" className="w-full text-ink" title={sheet("A-102").description} />
+                    <p className="label absolute bottom-4 left-5 text-graphite tabular md:left-8" aria-hidden="true">
+                      A-001 to A-901 · 7 sheets
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4 grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-3 border-t border-rule pt-3">
+                  <span className="label text-graphite tabular" aria-hidden="true">
+                    Set
+                  </span>
+                  <h2 className="heading text-h3">
+                    <span className="link-draw">Hillside House drawing set</span>
+                  </h2>
+                  <span className="label text-graphite tabular">Mill Valley</span>
+                  <p className="col-start-2 col-end-4 mt-1.5 text-small text-graphite">
+                    Site plan, floor plans, elevations, section, details and perspective
+                  </p>
+                </div>
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </section>

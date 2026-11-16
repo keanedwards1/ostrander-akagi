@@ -1,3 +1,4 @@
+import type { SheetId } from "@/components/brand/sheet-index";
 import type { PhotoKey } from "./photos";
 
 /**
@@ -13,7 +14,12 @@ export type Post = {
   date: string; // ISO
   minutes: number;
   image: PhotoKey;
-  body: { heading?: string; paragraphs: string[] }[];
+  /** figure: a sheet from the Hillside House set, shown after the block */
+  body: {
+    heading?: string;
+    paragraphs: string[];
+    figure?: { sheet: SheetId; note: string };
+  }[];
 };
 
 export const posts: Post[] = [
@@ -38,6 +44,10 @@ export const posts: Post[] = [
           "Commission surveys and reports before design begins: wetland and creek setbacks, a geotechnical report on slope stability, public view corridors, and a sea-level rise assessment for the life of the house. These questions shape what can be built and where, and answering them before design begins avoids redesign later.",
           "We also meet planning staff early, with sketches rather than finished drawings. A short conversation at that stage often clarifies which issues will matter most for a particular parcel.",
         ],
+        figure: {
+          sheet: "A-001",
+          note: "The site plan is where the survey results go: property lines and setbacks, two-foot contours, and the oaks and redwoods to be protected.",
+        },
       },
       {
         heading: "Planning for coastal review",
@@ -98,6 +108,10 @@ export const posts: Post[] = [
           "Everything visible is decided in the formwork: board width, how the joints line up with openings, where the tie holes fall. We draw the formwork as carefully as the wall itself and review a full-size mock-up panel before the first pour.",
           "Mix, vibration and weather all affect the surface. A good concrete contractor will tell you which of these they can control and which they cannot. We plan for that variation.",
         ],
+        figure: {
+          sheet: "A-501",
+          note: "Detail 3 shows a 12-inch board-formed retaining wall at its footing, with the reinforcing, waterproofing and perforated drain behind it.",
+        },
       },
     ],
   },
@@ -106,4 +120,8 @@ export const posts: Post[] = [
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug);
 
 export const formatDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });

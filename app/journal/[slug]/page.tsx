@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SheetPlate } from "@/components/brand/SheetPlate";
 import { notFound } from "next/navigation";
 import { ClosingCta } from "@/components/ClosingCta";
 import { Photo } from "@/components/Photo";
@@ -72,6 +73,9 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
                     {para}
                   </p>
                 ))}
+                {block.figure ? (
+                  <SheetPlate id={block.figure.sheet} note={block.figure.note} project className="not-prose my-10" />
+                ) : null}
               </div>
             ))}
           </div>

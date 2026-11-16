@@ -1,6 +1,10 @@
+import Link from "next/link";
+import { SheetPlate } from "@/components/brand/SheetPlate";
+import type { SheetId } from "@/components/brand/SheetDrawing";
 import { ClosingCta } from "@/components/ClosingCta";
 import { PageIntro } from "@/components/PageIntro";
-import { SectionHead } from "@/components/ui";
+import { Arrow, SectionHead } from "@/components/ui";
+import { sheet } from "@/content/drawings";
 import { breadcrumbLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,13 +15,38 @@ export const metadata = pageMetadata({
   image: "/images/framing.jpg",
 });
 
-const phases = [
-  ["Survey and feasibility", "Weeks 1-3", "Topographic and boundary survey, geotechnical report, zoning and coastal constraints, solar and wind studies, and a pre-application meeting with planning staff."],
-  ["Schematic design", "Weeks 4-10", "Three distinct directions in sketches and models, tested against your budget, narrowed to one."],
-  ["Design development", "Months 3-5", "Plans, sections and materials resolved with structural, civil and landscape consultants."],
-  ["Permits", "Months 5-9", "Design review, coastal development permits where needed, and the building permit set."],
-  ["Construction documents", "Months 6-10", "Detailed drawings and specifications for bidding and building."],
-  ["Construction administration", "Months 10-24", "Contractor bidding and selection, weekly field visits, RFIs, submittal and shop drawing review, pay applications and closeout."],
+const phases: [string, string, string, SheetId | null][] = [
+  [
+    "Survey and feasibility",
+    "Weeks 1-3",
+    "Topographic and boundary survey, geotechnical report, zoning and coastal constraints, solar and wind studies, and a pre-application meeting with planning staff.",
+    "A-001",
+  ],
+  [
+    "Schematic design",
+    "Weeks 4-10",
+    "Three distinct directions in sketches and models, tested against your budget, narrowed to one.",
+    "A-901",
+  ],
+  [
+    "Design development",
+    "Months 3-5",
+    "Plans, sections and materials resolved with structural, civil and landscape consultants.",
+    "A-301",
+  ],
+  [
+    "Permits",
+    "Months 5-9",
+    "Design review, coastal development permits where needed, and the building permit set.",
+    "A-201",
+  ],
+  ["Construction documents", "Months 6-10", "Detailed drawings and specifications for bidding and building.", "A-501"],
+  [
+    "Construction administration",
+    "Months 10-24",
+    "Contractor bidding and selection, weekly field visits, RFIs, submittal and shop drawing review, pay applications and closeout.",
+    null,
+  ],
 ];
 
 const services = [
@@ -68,15 +97,50 @@ export default function ApproachPage() {
             Project phases
           </h2>
           <ol className="mt-10">
-            {phases.map(([t, time, d], i) => (
+            {phases.map(([t, time, d, id], i) => (
               <li key={t} className="grid-12 items-baseline gap-y-2 border-b border-rule py-6 first:border-t-0">
                 <span className="label col-span-1 text-graphite tabular">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="heading col-span-3 text-h3 md:col-span-4">{t}</h3>
                 <span className="label col-span-4 text-graphite md:col-span-2">{time}</span>
-                <p className="col-span-4 text-graphite md:col-span-5">{d}</p>
+                <div className="col-span-4 md:col-span-5">
+                  <p className="text-graphite">{d}</p>
+                  {id && (
+                    <Link href={`/drawings#${id}`} className="link-arrow mt-3 text-small">
+                      <span>
+                        <span className="label mr-2 text-graphite tabular">{id}</span>
+                        {sheet(id).name}
+                      </span>
+                      <Arrow className="size-3" />
+                    </Link>
+                  )}
+                </div>
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="deliverables-title" className="pb-[var(--section-y)]">
+        <div className="shell">
+          <SectionHead sheet="A-415" title="Deliverables" meta="Hillside House, Mill Valley" />
+          <div className="grid-12 mt-10 items-end gap-y-6 md:mt-16">
+            <h2 id="deliverables-title" className="heading col-span-4 text-h2 md:col-span-7">
+              The drawings you receive.
+            </h2>
+            <p className="col-span-4 max-w-[44ch] text-graphite md:col-span-4 md:col-start-9">
+              Each phase ends in a set of drawings: the site plan from the survey, plans and elevations for the permit,
+              and construction details for the contractor. These sheets are from one house.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-x-[var(--gutter)] gap-y-12 md:mt-16 md:grid-cols-3">
+            {(["A-001", "A-102", "A-501"] as const).map((id) => (
+              <SheetPlate key={id} id={id} pad="p-3 sm:p-4" frame="aspect-[4/3]" />
+            ))}
+          </div>
+          <Link href="/drawings" className="link-arrow mt-12 text-small">
+            See all seven sheets
+            <Arrow />
+          </Link>
         </div>
       </section>
 

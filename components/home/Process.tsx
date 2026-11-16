@@ -1,37 +1,50 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { SheetDrawing, type SheetId } from "@/components/brand/SheetDrawing";
 import { Photo } from "@/components/Photo";
-import { SectionHead } from "@/components/ui";
+import { Arrow, SectionHead } from "@/components/ui";
+import { sheet } from "@/content/drawings";
 import type { PhotoKey } from "@/content/photos";
 
-type Step = { title: string; time: string; body: string; image: PhotoKey | "sketch" };
+/** Each phase shows either a sheet it produces or a photograph of the work. */
+type Step = {
+  title: string;
+  time: string;
+  body: string;
+  image: PhotoKey | SheetId;
+  sheet?: SheetId;
+};
+
+const isSheet = (k: string): k is SheetId => /^A-\d{3}$/.test(k);
+const sheetFor = (s: Step) => s.sheet ?? (isSheet(s.image) ? s.image : undefined);
 
 const steps: Step[] = [
   {
     title: "Survey and feasibility",
     time: "Weeks 1-3",
     body: "Topographic and boundary survey, geotechnical report, zoning and setback review, and a pre-application meeting with the planning department.",
-    image: "mist-hills",
+    image: "A-001",
   },
   {
     title: "Schematic design",
     time: "Weeks 4-10",
     body: "Plans, sections and massing studies, drawn by hand and modelled, with an early cost estimate. We develop three options and you select one.",
-    image: "sketch",
+    image: "A-901",
   },
   {
     title: "Design development and permits",
     time: "Months 3-9",
     body: "Structural and civil engineering, Title 24 energy compliance and the permit set, including coastal and design review where required. We prepare and track every submission.",
-    image: "roof-detail",
+    image: "A-201",
   },
   {
     title: "Construction administration",
     time: "Months 10-24",
     body: "We run the contractor bid with you, then make weekly field visits and answer RFIs, review submittals and shop drawings, and check each pay application.",
     image: "framing",
+    sheet: "A-501",
   },
   {
     title: "Closeout and warranty",
@@ -41,14 +54,28 @@ const steps: Step[] = [
   },
 ];
 
-function Plate({ step, active, sketch }: { step: Step; active: boolean; sketch: ReactNode }) {
+/** A sheet on paper with its number and name in the corner, as on a pin-up wall. */
+function SheetFace({ id, draw, pad }: { id: SheetId; draw: boolean; pad: string }) {
+  const s = sheet(id);
+  return (
+    <div className={`flex h-full flex-col justify-center bg-paper ${pad}`}>
+      {draw && <SheetDrawing id={id} className="w-full text-ink" title={s.description} />}
+      <p className="label absolute bottom-3 left-4 text-graphite tabular" aria-hidden="true">
+        {s.id} · {s.name}
+      </p>
+    </div>
+  );
+}
+
+function Plate({ step, active, mounted }: { step: Step; active: boolean; mounted: boolean }) {
   return (
     <div
       aria-hidden={!active}
       className={`absolute inset-0 transition-opacity duration-700 ease-[var(--ease-drafting)] ${active ? "opacity-100" : "opacity-0"}`}
     >
-      {step.image === "sketch" ? (
-        <div className="flex h-full items-center bg-paper p-4 lg:p-6">{sketch}</div>
+      {isSheet(step.image) ? (
+        // mounted on first activation, so each sheet draws itself as its phase arrives
+        <SheetFace id={step.image} draw={mounted} pad="p-5 lg:p-8" />
       ) : (
         <Photo k={step.image} sizes="(min-width: 768px) 46vw, 100vw" />
       )}
@@ -56,12 +83,28 @@ function Plate({ step, active, sketch }: { step: Step; active: boolean; sketch: 
   );
 }
 
+function SheetLink({ id }: { id: SheetId }) {
+  const s = sheet(id);
+  return (
+    <Link href={`/drawings#${id}`} className="link-arrow mt-6 text-small">
+      <span>
+        <span className="label mr-2 text-graphite tabular">{id}</span>
+        {s.name}, Hillside House
+      </span>
+      <Arrow className="size-3.5" />
+    </Link>
+  );
+}
+
 /**
  * Five phases. On larger screens a sticky plate on the left changes as each
- * phase scrolls past; on phones every phase carries its own image.
+ * phase scrolls past; on phones every phase carries its own image. The early
+ * phases show the sheets they produce, from the Hillside House set.
  */
-export function Process({ sketch }: { sketch: ReactNode }) {
+export function Process() {
   const [active, setActive] = useState(0);
+  const [seen, setSeen] = useState(() => new Set([0]));
+  if (!seen.has(active)) setSeen(new Set(seen).add(active));
   const refs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -86,7 +129,8 @@ export function Process({ sketch }: { sketch: ReactNode }) {
             From feasibility to certificate of occupancy.
           </h2>
           <p className="col-span-4 max-w-[44ch] text-graphite md:col-span-4 md:col-start-9">
-            The same principal and project architect stay on the project from the first survey to the end of the warranty period.
+            The same principal and project architect stay on the project from the first survey to the end of the
+            warranty period.
           </p>
         </div>
 
@@ -96,7 +140,7 @@ export function Process({ sketch }: { sketch: ReactNode }) {
             <div className="sticky top-[calc(var(--header-h)+2rem)]">
               <div className="plate relative aspect-[4/5] max-h-[calc(100svh-var(--header-h)-6rem)] w-full">
                 {steps.map((s, i) => (
-                  <Plate key={s.title} step={s} active={i === active} sketch={sketch} />
+                  <Plate key={s.title} step={s} active={i === active} mounted={seen.has(i)} />
                 ))}
               </div>
               <p className="label mt-3 flex justify-between text-graphite tabular" aria-hidden="true">
@@ -118,8 +162,8 @@ export function Process({ sketch }: { sketch: ReactNode }) {
                 className="relative border-t border-rule-strong pb-14 pt-5 md:flex md:min-h-[58svh] md:flex-col md:justify-center md:pb-0 md:pt-0"
               >
                 <div className="plate relative mb-6 aspect-[4/3] md:hidden">
-                  {s.image === "sketch" ? (
-                    <div className="flex h-full items-center bg-paper p-3">{sketch}</div>
+                  {isSheet(s.image) ? (
+                    <SheetFace id={s.image} draw pad="p-3 pb-8" />
                   ) : (
                     <Photo k={s.image} sizes="100vw" />
                   )}
@@ -129,12 +173,15 @@ export function Process({ sketch }: { sketch: ReactNode }) {
                   className={`absolute -top-px left-0 hidden h-[3px] bg-bay transition-[width] duration-700 ease-[var(--ease-drafting)] md:block ${i === active ? "w-24" : "w-0"}`}
                 />
                 <div className="md:py-10">
-                  <p className={`label flex gap-4 tabular transition-colors ${i === active ? "md:text-bay" : ""} text-graphite`}>
+                  <p
+                    className={`label flex gap-4 tabular transition-colors ${i === active ? "md:text-bay" : ""} text-graphite`}
+                  >
                     <span>{String(i + 1).padStart(2, "0")}</span>
                     <span>{s.time}</span>
                   </p>
                   <h3 className="heading mt-4 text-h2">{s.title}</h3>
                   <p className="mt-5 max-w-[42ch] text-lede text-graphite">{s.body}</p>
+                  {sheetFor(s) && <SheetLink id={sheetFor(s)!} />}
                 </div>
               </li>
             ))}

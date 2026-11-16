@@ -42,6 +42,8 @@ function playDrawing(root: HTMLElement) {
  *   `.no-js` keeps it visible without scripts).
  * - mode "draw": pen lines draw themselves. CSS hides them from first paint
  *   until `.is-drawn` (`.no-js` and reduced motion show them drawn).
+ * - replay: once the element has left the viewport completely it resets to
+ *   hidden, so it plays again each time it comes back into view.
  */
 export function Reveal({
   as: Tag = "div",
@@ -50,6 +52,7 @@ export function Reveal({
   children,
   mode = "reveal",
   threshold = 0.15,
+  replay = false,
   ...rest
 }: {
   as?: ElementType;
@@ -58,6 +61,7 @@ export function Reveal({
   children: ReactNode;
   mode?: "reveal" | "draw";
   threshold?: number;
+  replay?: boolean;
 } & Record<string, unknown>) {
   const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -70,19 +74,27 @@ export function Reveal({
       const id = requestAnimationFrame(() => setPhase("on"));
       return () => cancelAnimationFrame(id);
     }
+    let shown = false;
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
+        const e = entries[entries.length - 1];
+        if (!shown && e.isIntersecting && e.intersectionRatio >= threshold) {
+          shown = true;
+          if (!replay) io.disconnect();
           if (mode === "draw") playDrawing(el);
           setPhase("on");
+        } else if (shown && replay && !e.isIntersecting) {
+          // fully out of view: reset, so the next entrance plays from blank
+          shown = false;
+          el.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+          setPhase("idle");
         }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold: replay ? [0, threshold] : threshold, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [mode, threshold]);
+  }, [mode, threshold, replay]);
 
   const base = mode === "draw" ? "pen-draw" : "reveal";
   const state = phase === "on" ? (mode === "draw" ? "is-drawn" : "is-visible") : "";

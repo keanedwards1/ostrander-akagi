@@ -68,15 +68,15 @@ function SheetFace({ id, draw, pad }: { id: SheetId; draw: boolean; pad: string 
   );
 }
 
-function Plate({ step, active, mounted }: { step: Step; active: boolean; mounted: boolean }) {
+function Plate({ step, active, visit }: { step: Step; active: boolean; visit: number }) {
   return (
     <div
       aria-hidden={!active}
       className={`absolute inset-0 transition-opacity duration-700 ease-[var(--ease-drafting)] ${active ? "opacity-100" : "opacity-0"}`}
     >
       {isSheet(step.image) ? (
-        // mounted on first activation, so each sheet draws itself as its phase arrives
-        <SheetFace id={step.image} draw={mounted} pad="p-5 lg:p-8" />
+        // keyed by visit: each time its phase becomes active the sheet mounts blank and draws again
+        <SheetFace key={visit} id={step.image} draw={visit > 0} pad="p-5 lg:p-8" />
       ) : (
         <Photo k={step.image} sizes="(min-width: 768px) 46vw, 100vw" />
       )}
@@ -105,8 +105,13 @@ function SheetLink({ id }: { id: SheetId }) {
  */
 export function Process() {
   const [active, setActive] = useState(0);
-  const [seen, setSeen] = useState(() => new Set([0]));
-  if (!seen.has(active)) setSeen(new Set(seen).add(active));
+  // how many times each phase has become active; a change remounts that phase's sheet
+  const [visits, setVisits] = useState<number[]>(() => steps.map((_, i) => (i === 0 ? 1 : 0)));
+  const [last, setLast] = useState(0);
+  if (active !== last) {
+    setLast(active);
+    setVisits(visits.map((n, i) => (i === active ? n + 1 : n)));
+  }
   const refs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -142,7 +147,7 @@ export function Process() {
             <div className="sticky top-[calc(var(--header-h)+2rem)]">
               <div className="plate relative aspect-[4/5] max-h-[calc(100svh-var(--header-h)-6rem)] w-full">
                 {steps.map((s, i) => (
-                  <Plate key={s.title} step={s} active={i === active} mounted={seen.has(i)} />
+                  <Plate key={s.title} step={s} active={i === active} visit={visits[i]} />
                 ))}
               </div>
               <p className="label mt-3 flex justify-between text-graphite tabular" aria-hidden="true">
@@ -161,7 +166,7 @@ export function Process() {
                 }}
                 data-index={i}
                 aria-current={i === active ? "step" : undefined}
-                className="relative border-t border-rule-strong pb-14 pt-5 md:flex md:min-h-[58svh] md:flex-col md:justify-center md:pb-0 md:pt-0"
+                className="relative border-t border-rule-strong pb-14 pt-5 md:flex md:min-h-svh md:flex-col md:justify-center md:pb-0 md:pt-0"
               >
                 <div className="plate relative mb-6 aspect-[4/3] md:hidden">
                   {isSheet(s.image) ? (

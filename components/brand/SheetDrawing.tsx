@@ -20,7 +20,8 @@ type SheetData = { viewBox: string; lines: Line[]; labels: Label[] };
  *
  * Line-weight hierarchy as on a real set: cut › beyond › light › hatch/grid.
  * Once loaded and in view, the sheet draws itself in one sequence: strokes
- * draw, fills and annotation fade in at their place in the drawing order.
+ * draw, fills and annotation fade in at their place in the drawing order. It
+ * redraws each time it comes back into view.
  */
 const WEIGHT: Record<string, number> = {
   cut: 1.5,
@@ -42,7 +43,18 @@ const load = (id: string) => {
   return cache.get(id)!;
 };
 
-export function SheetDrawing({ id, title, className = "" }: { id: SheetId; title: string; className?: string }) {
+export function SheetDrawing({
+  id,
+  title,
+  className = "",
+  replay = true,
+}: {
+  id: SheetId;
+  title: string;
+  className?: string;
+  /** redraw from blank each time the sheet comes back into view */
+  replay?: boolean;
+}) {
   const meta = sheetIndex.find((s) => s.id === id)!;
   const [, , w, h] = meta.viewBox.split(" ").map(Number);
   const box = useRef<HTMLDivElement>(null);
@@ -74,7 +86,7 @@ export function SheetDrawing({ id, title, className = "" }: { id: SheetId; title
   return (
     <div ref={box} className={className} style={{ aspectRatio: `${w} / ${h}` }}>
       {data ? (
-        <Reveal mode="draw" threshold={0.2} className="h-full w-full">
+        <Reveal mode="draw" threshold={0.2} replay={replay} className="h-full w-full">
           <svg viewBox={data.viewBox} role="img" aria-label={title} className="h-full w-full overflow-visible">
             <g strokeLinecap="round" strokeLinejoin="round">
               {data.lines.map((l, i) => {
